@@ -22,13 +22,13 @@ jobs:
       - name: Install & Build Frontend
         working-directory: frontend
         run: |
-          npm ci
+          npm install
           npm run build
 
       - name: Install & Build Backend
         working-directory: backend
         run: |
-          npm ci
+          npm install
           npm run build:production
 
       - name: Package Web + API Release Zip
@@ -75,7 +75,7 @@ jobs:
       - name: Install Backend & Build Sidecar Binary
         working-directory: backend
         run: |
-          npm ci
+          npm install
           npm run build:production
           mkdir -p ../frontend/src-tauri/binaries
           if [ "${{ runner.os }}" = "Windows" ]; then
@@ -89,7 +89,7 @@ jobs:
 
       - name: Install Frontend Dependencies
         working-directory: frontend
-        run: npm ci
+        run: npm install
 
       - name: Build Tauri Installers & Attach to Release
         uses: tauri-apps/tauri-action@v0
