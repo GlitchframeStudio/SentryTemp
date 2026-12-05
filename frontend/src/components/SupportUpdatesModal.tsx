@@ -152,7 +152,7 @@ export function SupportUpdatesModal({ isOpen, onClose }: SupportUpdatesModalProp
                       Subscribed: {email}
                     </p>
                     <p className="text-[11px] text-muted-foreground">
-                      Check your inbox for a welcome email — you&apos;ll get release updates &amp; free tools.
+                      Check your inbox for a welcome email. You&apos;ll get release updates &amp; free tools.
                     </p>
                   </div>
                 </div>

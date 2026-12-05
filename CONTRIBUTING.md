@@ -4,9 +4,9 @@ Thank you for helping make **SentryTemp** better!
 
 ## Ways to Contribute
 
-1. **Report Bugs** — Open an issue with steps to reproduce, OS/browser info, and screenshots if relevant.
-2. **Suggest Features** — Share ideas for new threat monitors, integrations, or desktop features.
-3. **Submit Pull Requests** — Fork the repository, create a feature branch (`git checkout -b feat/your-feature`), and open a PR against `main`.
+1. **Report Bugs:** Open an issue with steps to reproduce, OS/browser info, and screenshots if relevant.
+2. **Suggest Features:** Share ideas for new threat monitors, integrations, or desktop features.
+3. **Submit Pull Requests:** Fork the repository, create a feature branch (`git checkout -b feat/your-feature`), and open a PR against `main`.
 
 ## Local Development
 

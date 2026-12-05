@@ -28,11 +28,11 @@
 
 **SentryTemp** is a full-stack, open-source cybersecurity monitoring, threat intelligence, and data protection platform engineered by [**Glitchframe Studio**](https://glitchframe.studio) in Bern, Switzerland.
 
-Released **100% open-source under the MIT License**, SentryTemp combines the **Browser Web Platform** and the **Native Desktop Application (Tauri)** in a single unified repository — ready for local deployment, Docker, or native desktop installers.
+Released **100% open-source under the MIT License**, SentryTemp combines the **Browser Web Platform** and the **Native Desktop Application (Tauri)** in a single unified repository, ready for local deployment, Docker, or native desktop installers.
 
-- **16+ Operational Security Views** — Command Dashboard, Live Threat Monitor, Data Loss Prevention (DLP), Network Topology, Asset Inventory, Security Logs, AI Triage Engine, Multi-Environment Management, and Admin Governance.
-- **Full Access Out of the Box** — No paywalls or locked modules; every user gets complete access to all dashboards, AI diagnostics, and admin controls.
-- **Zero Lock-In** — Runs immediately with SQLite for local setups, or scales to PostgreSQL + Docker Compose for production teams.
+- **16+ Operational Security Views:** Command Dashboard, Live Threat Monitor, Data Loss Prevention (DLP), Network Topology, Asset Inventory, Security Logs, AI Triage Engine, Multi-Environment Management, and Admin Governance.
+- **Full Access Out of the Box:** No paywalls or locked modules; every user gets complete access to all dashboards, AI diagnostics, and admin controls.
+- **Zero Lock-In:** Runs immediately with SQLite for local setups, or scales to PostgreSQL + Docker Compose for production teams.
 
 ---
 
@@ -203,7 +203,7 @@ docker-compose up --build -d
 
 ### Desktop App (Tauri)
 
-Pre-built installers for **Windows** (`.exe` / `.msi`), **macOS** (`.dmg`), and **Linux** (`.deb` / `.AppImage`) — along with the **Browser Web Stack** zip — are attached automatically under [**Releases**](https://github.com/GlitchframeStudio/SentryTemp/releases).
+Pre-built installers for **Windows** (`.exe` / `.msi`), **macOS** (`.dmg`), and **Linux** (`.deb` / `.AppImage`), along with the **Browser Web Stack** zip, are attached automatically under [**Releases**](https://github.com/GlitchframeStudio/SentryTemp/releases).
 
 To build from source locally:
 
@@ -250,8 +250,8 @@ SentryTemp is **free and open-source**. If it helps your team, homelab, or workf
 
 ## License
 
-Licensed under the **MIT License** — free for personal and commercial use. See [LICENSE](LICENSE) for full details.
+Licensed under the **MIT License**, free for personal and commercial use. See [LICENSE](LICENSE) for full details.
 
 <div align="center">
-  <sub>Built with craft by <a href="https://glitchframe.studio">Glitchframe Studio</a> — Bern, Switzerland</sub>
+  <sub>Built with craft by <a href="https://glitchframe.studio">Glitchframe Studio</a>, Bern, Switzerland</sub>
 </div>
