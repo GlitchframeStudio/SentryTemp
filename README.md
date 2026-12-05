@@ -26,13 +26,21 @@
 
 ## Overview
 
-**SentryTemp** is a full-stack, open-source cybersecurity monitoring, threat intelligence, and data protection platform engineered by [**Glitchframe Studio**](https://glitchframe.studio) in Bern, Switzerland.
+**SentryTemp** is an open-source cybersecurity monitoring, network diagnostics, and data loss prevention (DLP) application built with **React 18**, **TypeScript**, **Node.js / Express**, **SQLite / PostgreSQL**, and **Tauri** (for native desktop packaging).
 
-Released **100% open-source under the MIT License**, SentryTemp combines the **Browser Web Platform** and the **Native Desktop Application (Tauri)** in a single unified repository, ready for local deployment, Docker, or native desktop installers.
+It runs either as a **browser-based web app** (local Node.js or Docker Compose) or as a **standalone native desktop app** (Tauri shell bundling the React UI with a compiled Node.js backend sidecar).
 
-- **16+ Operational Security Views:** Command Dashboard, Live Threat Monitor, Data Loss Prevention (DLP), Network Topology, Asset Inventory, Security Logs, AI Triage Engine, Multi-Environment Management, and Admin Governance.
-- **Full Access Out of the Box:** No paywalls or locked modules; every user gets complete access to all dashboards, AI diagnostics, and admin controls.
-- **Zero Lock-In:** Runs immediately with SQLite for local setups, or scales to PostgreSQL + Docker Compose for production teams.
+### What SentryTemp Actually Does
+
+- **Real-Time System & Host Telemetry:** Polls CPU load, memory usage, disk utilization, and latency via WebSockets (`socket.io`) and REST endpoints, displaying live metrics and historical trends on the dashboard.
+- **Threat Monitoring & Incident Tracking:** Tracks active security events by severity (`Low`, `Medium`, `High`, `Critical`), attack vector, source IP, and status, with filtering and status updates.
+- **Network Topology & Device Monitoring:** Lists connected network devices, IP addresses, bandwidth usage, firewall rules, and risk levels, with an interactive topology view.
+- **Data Loss Prevention (DLP) & Breaches:** Manages DLP policies, tracks policy violations, monitors sensitive data transfers, and logs data breach incidents.
+- **Asset Management:** Tracks hardware/software assets, health scores, classifications, and maintenance records.
+- **Security Audit Logs:** Centralizes searchable authentication, admin, and system audit logs with export support.
+- **AI Security Triage:** Analyzes security events and predictions in a dedicated AI Integration view (configurable via `.env`).
+- **Authentication & Role-Based Access:** JWT + HttpOnly cookie authentication (`bcrypt` password hashing, refresh tokens, rate limiting, Helmet security headers, and multi-environment support).
+- **Database Support:** Uses **SQLite** (`backend/database/SentryTemp.db`) out of the box with automatic schema initialization and mock seed data, or **PostgreSQL 12+** for production deployments.
 
 ---
 
@@ -253,5 +261,5 @@ SentryTemp is **free and open-source**. If it helps your team, homelab, or workf
 Licensed under the **MIT License**, free for personal and commercial use. See [LICENSE](LICENSE) for full details.
 
 <div align="center">
-  <sub>Built with craft by <a href="https://glitchframe.studio">Glitchframe Studio</a>, Bern, Switzerland</sub>
+  <sub>Built by <a href="https://glitchframe.studio">Glitchframe Studio</a>, Switzerland</sub>
 </div>
