@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120">
+  <defs>
+    <!-- Main gradient for the 3D S -->
+    <linearGradient id="sGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00C851;stop-opacity:1" />
+      <stop offset="25%" style="stop-color:#10E86A;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#00FF41;stop-opacity:1" />
+      <stop offset="75%" style="stop-color:#00C851;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#008530;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Shadow gradient for 3D effect -->
+    <linearGradient id="shadowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#006B28;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#00471A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#002D11;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- Text gradient -->
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00C851;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#10E86A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00FF41;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- Drop shadow filter -->
+    <filter id="dropShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+      <feOffset dx="2" dy="3" result="offset"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.3"/>
+      </feComponentTransfer>
+      <feMerge> 
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/> 
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 3D S Logo with twisted ribbon effect -->
+  <g transform="translate(10, 10)">
+    <!-- Shadow/Back layer for 3D depth -->
+    <path d="M15 75 
+             C15 85 25 95 35 95 
+             L50 95 
+             C65 95 75 85 75 75 
+             L75 65
+             C75 55 65 50 55 50
+             L40 50
+             C25 50 15 40 15 25
+             L15 15
+             C15 5 25 -5 35 -5
+             L50 -5
+             C65 -5 75 5 75 15
+             L75 25
+             C75 35 65 40 55 40
+             L25 40
+             C15 40 10 50 10 60
+             L10 80
+             C10 90 20 100 30 100
+             L55 100
+             C70 100 80 90 80 80"
+          fill="url(#shadowGradient)" 
+          transform="translate(3, 3)"
+          opacity="0.4"/>
+    
+    <!-- Main 3D S shape -->
+    <path d="M20 70 
+             C20 80 25 85 35 85 
+             L50 85 
+             C60 85 70 80 70 70 
+             L70 60
+             C70 50 60 45 50 45
+             L35 45
+             C25 45 20 35 20 25
+             L20 20
+             C20 10 25 5 35 5
+             L50 5
+             C60 5 70 10 70 20
+             L70 30
+             C70 40 60 45 50 45
+             L30 45
+             C20 45 15 50 15 60
+             L15 75
+             C15 85 25 95 35 95
+             L60 95
+             C75 95 80 85 80 75"
+          fill="url(#sGradient)" 
+          filter="url(#dropShadow)"
+          stroke="none"
+          stroke-width="1"/>
+    
+    <!-- Highlight for 3D effect -->
+    <path d="M25 25 
+             C25 15 30 10 40 10 
+             L50 10 
+             C55 10 60 15 60 20
+             L60 25
+             C60 30 55 35 50 35
+             L40 35"
+          fill="rgba(255,255,255,0.3)" 
+          opacity="0.8"/>
+  </g>
+  
+  <!-- SentryTemp Text -->
+  <g transform="translate(110, 20)">
+    <text x="0" y="25" 
+          font-family="'Segoe UI', Arial, sans-serif" 
+          font-size="24" 
+          font-weight="700" 
+          fill="url(#textGradient)"
+          letter-spacing="-0.5px">SentryTemp</text>
+    
+    <!-- Accent line -->
+    <line x1="0" y1="35" x2="200" y2="35" 
+          stroke="url(#textGradient)" 
+          stroke-width="2" 
+          opacity="0.8"/>
+    
+    <text x="0" y="55" 
+          font-family="'Segoe UI', Arial, sans-serif" 
+          font-size="12" 
+          font-weight="500" 
+          fill="#10E86A" 
+          opacity="0.9"
+          letter-spacing="1px">ENTERPRISE SECURITY</text>
+  </g>
+</svg>

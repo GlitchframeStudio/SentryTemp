@@ -1,0 +1,167 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: SentryTemp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-sentrytemp_enterprise}
+      POSTGRES_USER: ${DB_USER:-sentrytemp}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/02-schema.sql:ro
+    networks:
+      - SentryTemp-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-sentrytemp} -d ${DB_NAME:-sentrytemp_enterprise}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis Cache & Session Store
+  redis:
+    image: redis:7-alpine
+    container_name: SentryTemp-redis
+    restart: unless-stopped
+    command: redis-server --requirepass ${REDIS_PASSWORD} --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    networks:
+      - SentryTemp-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # SentryTemp Enterprise Application
+  sentrytemp-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: sentrytemp-enterprise
+    restart: unless-stopped
+    environment:
+      # Application
+      NODE_ENV: production
+      PORT: 5003
+      FRONTEND_PORT: 3000
+      
+      # Database
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-sentrytemp_enterprise}
+      DB_USER: ${DB_USER:-sentrytemp}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_SSL: false
+      
+      # Cache
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      
+      # Security
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: 24h
+      BCRYPT_ROUNDS: 12
+      
+      # CORS & Security
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000,https://your-domain.com}
+      RATE_LIMIT_WINDOW_MS: 900000
+      RATE_LIMIT_MAX_REQUESTS: 100
+      
+      # Features
+      ENABLE_REAL_TIME_MONITORING: true
+      ENABLE_THREAT_ANALYSIS: true
+      ENABLE_DLP: true
+      
+      # Monitoring
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      SENTRYTEMP_DSN: ${SENTRYTEMP_DSN:-}
+    
+    volumes:
+      - app_logs:/app/logs
+      - app_uploads:/app/uploads
+      - app_temp:/app/temp
+    
+    ports:
+      - "${API_PORT:-5003}:5003"
+      - "${FRONTEND_PORT:-3000}:3000"
+    
+    networks:
+      - SentryTemp-network
+    
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Nginx Reverse Proxy (Optional - for production with SSL)
+  nginx:
+    image: nginx:alpine
+    container_name: SentryTemp-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+      - nginx_logs:/var/log/nginx
+    networks:
+      - SentryTemp-network
+    depends_on:
+      - sentrytemp-app
+    profiles:
+      - production
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  SentryTemp-network:
+    driver: bridge
+    name: sentrytemp_network
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.20.0.0/16
+
+volumes:
+  postgres_data:
+    driver: local
+    name: sentrytemp_postgres_data
+  redis_data:
+    driver: local
+    name: sentrytemp_redis_data
+  app_logs:
+    driver: local
+    name: sentrytemp_app_logs
+  app_uploads:
+    driver: local
+    name: sentrytemp_app_uploads
+  app_temp:
+    driver: local
+    name: sentrytemp_app_temp
+  nginx_logs:
+    driver: local
+    name: sentrytemp_nginx_logs
+

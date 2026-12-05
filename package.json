@@ -1,0 +1,84 @@
+{
+  "name": "sentrytemp",
+  "version": "1.0.0",
+  "description": "SentryTemp - Open-Source Cybersecurity Monitoring & Threat Intelligence Platform (Web + Desktop)",
+  "private": false,
+  "author": "Glitchframe Studio <app@glitchframe.studio>",
+  "license": "MIT",
+  "homepage": "https://glitchframe.studio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GlitchframeStudio/SentryTemp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/GlitchframeStudio/SentryTemp/issues"
+  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/GlitchframeStudio"
+    },
+    {
+      "type": "ko-fi",
+      "url": "https://ko-fi.com/glitchframestudio"
+    }
+  ],
+  "keywords": [
+    "cybersecurity",
+    "monitoring",
+    "threat-detection",
+    "enterprise",
+    "security-dashboard",
+    "react",
+    "nodejs",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "scripts": {
+    "install:all": "npm install && npm run install:frontend && npm run install:backend",
+    "install:frontend": "cd frontend && npm install",
+    "install:backend": "cd backend && npm install",
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:frontend": "cd frontend && npm start",
+    "start:backend": "cd backend && npm run start:dev",
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && npm run build:production",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:frontend": "cd frontend && npm run test:ci",
+    "test:backend": "cd backend && npm run test:ci",
+    "lint": "npm run lint:frontend && npm run lint:backend",
+    "lint:frontend": "cd frontend && npm run lint",
+    "lint:backend": "cd backend && npm run lint",
+    "format": "npm run format:frontend && npm run format:backend",
+    "format:frontend": "cd frontend && npm run format",
+    "format:backend": "cd backend && npm run format",
+    "type-check": "npm run type-check:frontend && npm run type-check:backend",
+    "type-check:frontend": "cd frontend && npm run type-check",
+    "type-check:backend": "cd backend && npm run type-check",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "db:setup": "cd backend && npx ts-node src/database/init_sqlite.ts",
+    "db:setup:postgres": "cd database && ./setup.sh",
+    "db:setup:postgres:windows": "cd database && powershell -ExecutionPolicy Bypass -File setup.ps1",
+    "security:audit": "npm audit && npm run security:audit:frontend && npm run security:audit:backend",
+    "security:audit:frontend": "cd frontend && npm audit",
+    "security:audit:backend": "cd backend && npm audit",
+    "clean": "npm run clean:frontend && npm run clean:backend",
+    "clean:frontend": "cd frontend && rm -rf build node_modules",
+    "clean:backend": "cd backend && rm -rf dist node_modules",
+    "clean:all": "npm run clean && rm -rf node_modules",
+    "precommit": "npm run lint && npm run type-check && npm run test",
+    "deploy": "npm run build && npm run docker:build",
+    "health-check": "curl -f http://localhost:5003/health && curl -f http://localhost:3000"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3"
+  }
+}

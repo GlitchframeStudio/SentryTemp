@@ -1,0 +1,257 @@
+<div align="center">
+
+<img src="screenshots/14_AppIcon.png" alt="SentryTemp Logo" width="104" />
+
+# SentryTemp
+
+### Open-Source Cybersecurity Telemetry, Threat Intelligence & DLP Platform
+
+**Unified Web App · Native Desktop App (Tauri) · Node.js API · Docker**
+
+[![Version](https://img.shields.io/badge/Version-v1.0.0-10b981?style=for-the-badge)](https://github.com/GlitchframeStudio/SentryTemp/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux-06b6d4?style=for-the-badge)](#architecture)
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?style=for-the-badge&logo=githubsponsors)](https://github.com/sponsors/GlitchframeStudio)
+[![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/glitchframestudio)
+
+[Features](#key-features) • [Visuals](#visual-showcase) • [Screenshots](#screenshots) • [Quick Start](#quick-start) • [Desktop App](#desktop-app-tauri) • [Support](#support-the-project) • [Contact](#updates-free-tools--contact)
+
+<br />
+
+<img src="Promo%20art/Mock%20(2).jpg" alt="SentryTemp Cross-Platform Command Center" width="100%" />
+
+</div>
+
+---
+
+## Overview
+
+**SentryTemp** is a full-stack, open-source cybersecurity monitoring, threat intelligence, and data protection platform engineered by [**Glitchframe Studio**](https://glitchframe.studio) in Bern, Switzerland.
+
+Released **100% open-source under the MIT License**, SentryTemp combines the **Browser Web Platform** and the **Native Desktop Application (Tauri)** in a single unified repository — ready for local deployment, Docker, or native desktop installers.
+
+- **16+ Operational Security Views** — Command Dashboard, Live Threat Monitor, Data Loss Prevention (DLP), Network Topology, Asset Inventory, Security Logs, AI Triage Engine, Multi-Environment Management, and Admin Governance.
+- **Full Access Out of the Box** — No paywalls or locked modules; every user gets complete access to all dashboards, AI diagnostics, and admin controls.
+- **Zero Lock-In** — Runs immediately with SQLite for local setups, or scales to PostgreSQL + Docker Compose for production teams.
+
+---
+
+## Visual Showcase
+
+<table>
+  <tr>
+    <td align="center" width="33.3%">
+      <img src="Promo%20art/promo%201.png" alt="SentryTemp Editorial Poster" />
+    </td>
+    <td align="center" width="33.3%">
+      <img src="Promo%20art/Mock%20(1).jpg" alt="SentryTemp Multi-Device Suite" />
+    </td>
+    <td align="center" width="33.3%">
+      <img src="Promo%20art/Mock%20(3).png" alt="SentryTemp Mobile & Matrix" />
+    </td>
+  </tr>
+</table>
+
+---
+
+## Key Features
+
+| Module | Capabilities |
+| :--- | :--- |
+| **Security Command Center** | High-contrast dark tactical UI with real-time KPIs, severity gauges, and live telemetry feeds |
+| **Threat Monitor & Triage** | Real-time threat detection, behavioral anomaly scoring, and incident containment workflows |
+| **Network Intelligence** | Interactive node topology, ingress/egress traffic monitoring, and connected device tracking |
+| **Data Protection (DLP)** | Sensitive data transfer tracking, policy enforcement, and compliance audit logs |
+| **AI Diagnostics Engine** | AI-assisted log correlation, root-cause summaries, and automated triage recommendations |
+| **Asset & Environment Control** | Multi-environment switching, RBAC user governance, and hardware/software asset inventory |
+| **Built-In Support & Updates** | In-app **Support** panel for project backing and release / free-tool notifications |
+
+---
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/01_Dashboard.png" alt="Security Command Dashboard" />
+      <br /><sub><b>01. Security Command Dashboard</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/02_ThreatMonitor.png" alt="Real-Time Threat Monitor" />
+      <br /><sub><b>02. Real-Time Threat Monitor</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/03_DataProtection.png" alt="Data Loss Prevention" />
+      <br /><sub><b>03. Data Protection &amp; DLP</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/04_NetworkMonitor.png" alt="Network Topology & Traffic" />
+      <br /><sub><b>04. Network Topology &amp; Traffic</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/05_AssetManager.png" alt="Asset Inventory Manager" />
+      <br /><sub><b>05. Asset Inventory Manager</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/06_SecurityLogs.png" alt="Security Audit Logs" />
+      <br /><sub><b>06. Security Audit Logs</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/07_Environments.png" alt="Multi-Environment Switcher" />
+      <br /><sub><b>07. Multi-Environment Management</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/08_AIEngine.png" alt="AI Security Engine" />
+      <br /><sub><b>08. AI Security Triage Engine</b></sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><b>More Views &amp; Admin Panels</b></summary>
+<br />
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/09_Notifications.png" alt="Notifications Center" />
+      <br /><sub><b>09. Notifications Center</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/11_ProfileSettings.png" alt="Profile &amp; Security Settings" />
+      <br /><sub><b>10. Profile &amp; Security Settings</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/10_SetupWizard.png" alt="Welcome &amp; Launch Screen" />
+      <br /><sub><b>11. Welcome &amp; Launch Screen</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/13_AdminPanel.png" alt="Admin Governance Panel" />
+      <br /><sub><b>12. Admin Governance Panel</b></sub>
+    </td>
+  </tr>
+</table>
+</details>
+
+---
+
+## Architecture
+
+Both the **Browser Web App** and **Desktop App** share one unified codebase:
+
+```text
+SentryTemp/
+├── .github/                  # GitHub Actions (Web + Desktop releases) & Funding
+├── frontend/                 # React + Vite + TypeScript + Tailwind CSS
+│   ├── src/
+│   │   ├── components/       # UI primitives, charts & SupportUpdatesModal
+│   │   ├── features/         # AI integration, notifications & settings
+│   │   ├── layouts/          # App shell, header & responsive sidebar
+│   │   └── pages/            # 16+ operational security views
+│   └── src-tauri/            # Native Desktop App (Tauri + Rust + sidecar)
+├── backend/                  # Node.js + Express + TypeScript REST API
+│   └── src/                  # Controllers, services, auth & SQLite/Postgres
+├── database/                 # SQL schemas & setup scripts
+├── docs/                     # Technical documentation
+├── Promo art/                # Brand & product showcase artwork
+├── screenshots/              # Full application screenshots
+├── docker-compose.yml        # One-command containerized stack
+└── package.json              # Unified workspace scripts
+```
+
+---
+
+## Quick Start
+
+### Prerequisites
+- **Node.js 18+** & **npm 9+**
+- **SQLite** (default, zero setup) or **PostgreSQL 12+**
+- **Docker & Docker Compose** (optional)
+- **Rust / Cargo** (optional, only needed to compile native desktop installers locally)
+
+### 1. Run Locally (Web + API)
+
+```bash
+# 1. Install all dependencies (root, frontend, backend)
+npm run install:all
+
+# 2. Initialize the SQLite database
+npm run db:setup
+
+# 3. Copy environment configuration
+cp .env.example .env
+
+# 4. Start both Frontend and Backend
+npm start
+```
+
+- **Frontend:** `http://localhost:3001`
+- **Backend API:** `http://localhost:5003`
+
+### 2. Run with Docker
+
+```bash
+docker-compose up --build -d
+```
+
+### Desktop App (Tauri)
+
+Pre-built installers for **Windows** (`.exe` / `.msi`), **macOS** (`.dmg`), and **Linux** (`.deb` / `.AppImage`) — along with the **Browser Web Stack** zip — are attached automatically under [**Releases**](https://github.com/GlitchframeStudio/SentryTemp/releases).
+
+To build from source locally:
+
+```bash
+cd frontend
+npm install
+npx tauri dev     # Run desktop app in development
+npx tauri build   # Build native installer
+```
+
+---
+
+## Support the Project
+
+SentryTemp is **free and open-source**. If it helps your team, homelab, or workflow, consider backing future releases and open-source tools:
+
+<p align="left">
+  <a href="https://github.com/sponsors/GlitchframeStudio">
+    <img src="https://img.shields.io/badge/Sponsor%20on-GitHub%20Sponsors-ea4aaa?style=for-the-badge&logo=githubsponsors" alt="Sponsor on GitHub" />
+  </a>
+  <a href="https://ko-fi.com/glitchframestudio">
+    <img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Ko--fi-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support on Ko-fi" />
+  </a>
+</p>
+
+- **GitHub Sponsors:** [github.com/sponsors/GlitchframeStudio](https://github.com/sponsors/GlitchframeStudio)
+- **Ko-fi:** [ko-fi.com/glitchframestudio](https://ko-fi.com/glitchframestudio)
+- **Star this repo** to help others discover SentryTemp!
+
+---
+
+## Updates, Free Tools & Contact
+
+- **Email:** [app@glitchframe.studio](mailto:app@glitchframe.studio)
+- **Website:** [glitchframe.studio](https://glitchframe.studio)
+- **Get Updates Inside the App:** Enter your email on the welcome screen or click **Support** in the top header bar to receive SentryTemp updates and early access to upcoming free open-source tools.
+
+---
+
+## Contributing & Security
+
+- Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md).
+- Found a security issue? Report it privately via [SECURITY.md](SECURITY.md) or email [app@glitchframe.studio](mailto:app@glitchframe.studio).
+
+## License
+
+Licensed under the **MIT License** — free for personal and commercial use. See [LICENSE](LICENSE) for full details.
+
+<div align="center">
+  <sub>Built with craft by <a href="https://glitchframe.studio">Glitchframe Studio</a> — Bern, Switzerland</sub>
+</div>

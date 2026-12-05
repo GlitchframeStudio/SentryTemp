@@ -1,0 +1,113 @@
+name: Release SentryTemp (Web + Desktop Installers)
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-web-bundle:
+    name: Build Web & API Bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install & Build Frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install & Build Backend
+        working-directory: backend
+        run: |
+          npm ci
+          npm run build:production
+
+      - name: Package Web + API Release Zip
+        run: |
+          mkdir -p release-web/frontend release-web/backend
+          cp -r frontend/build release-web/frontend/build
+          cp -r backend/dist release-web/backend/dist
+          cp backend/package.json backend/package-lock.json release-web/backend/
+          cp -r backend/db release-web/backend/db
+          cp -r database release-web/database
+          cp docker-compose.yml Dockerfile .env.example LICENSE README.md release-web/
+          cd release-web && zip -r "../SentryTemp-${{ github.ref_name }}-Web-Stack.zip" .
+
+      - name: Upload Web Bundle to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: SentryTemp-${{ github.ref_name }}-Web-Stack.zip
+
+  build-desktop-installers:
+    name: Build Desktop (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+          - platform: macos-latest
+          - platform: ubuntu-22.04
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Linux Dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - name: Install Backend & Build Sidecar Binary
+        working-directory: backend
+        run: |
+          npm ci
+          npm run build:production
+          mkdir -p ../frontend/src-tauri/binaries
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            npx pkg . --targets node18-win-x64 --output ../frontend/src-tauri/binaries/sentrytemp-enterprise-api-x86_64-pc-windows-msvc.exe
+          elif [ "${{ runner.os }}" = "macOS" ]; then
+            npx pkg . --targets node18-macos-arm64 --output ../frontend/src-tauri/binaries/sentrytemp-enterprise-api-aarch64-apple-darwin
+          else
+            npx pkg . --targets node18-linux-x64 --output ../frontend/src-tauri/binaries/sentrytemp-enterprise-api-x86_64-unknown-linux-gnu
+          fi
+        shell: bash
+
+      - name: Install Frontend Dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build Tauri Installers & Attach to Release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: frontend
+          tagName: ${{ github.ref_name }}
+          releaseName: 'SentryTemp ${{ github.ref_name }}'
+          releaseBody: |
+            ## SentryTemp ${{ github.ref_name }} (Web + Desktop Release)
+
+            ### Downloads Included
+            - **Windows:** `.exe` (NSIS) and `.msi` installers
+            - **macOS:** `.dmg` / `.app` bundle
+            - **Linux:** `.deb` and `.AppImage` packages
+            - **Browser / Web Stack:** `SentryTemp-${{ github.ref_name }}-Web-Stack.zip`
+
+            Support open-source development: [GitHub Sponsors](https://github.com/sponsors/GlitchframeStudio) · [Ko-fi](https://ko-fi.com/glitchframestudio)
+          releaseDraft: false
+          prerelease: false

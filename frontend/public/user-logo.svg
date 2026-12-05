@@ -1,0 +1,62 @@
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="mainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00ff87;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#10b981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#047857;stop-opacity:1" />
+    </linearGradient>
+    <filter id="dropShadow">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+      <feOffset dx="0" dy="4" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.4"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Main 3D Ribbon S Shape -->
+  <path d="M 330,320 
+           Q 540,240 750,320
+           L 750,380
+           Q 540,300 330,380
+           Z
+           
+           M 330,380
+           L 330,420
+           Q 330,580 540,660
+           Q 750,740 750,900
+           L 750,940
+           
+           M 750,940
+           Q 750,740 540,660
+           Q 330,580 330,420
+           L 330,380
+           
+           M 750,900
+           Q 540,980 330,900
+           L 330,860
+           Q 540,940 750,860
+           Z"
+        fill="url(#mainGradient)"
+        filter="url(#dropShadow)"/>
+  
+  <!-- Top highlight -->
+  <path d="M 360,340
+           Q 540,270 720,340
+           L 720,360
+           Q 540,290 360,360
+           Z"
+        fill="rgba(255,255,255,0.25)"/>
+  
+  <!-- Bottom shadow -->
+  <path d="M 720,880
+           Q 540,960 360,890
+           L 360,870
+           Q 540,940 720,870
+           Z"
+        fill="rgba(0,0,0,0.2)"/>
+</svg>

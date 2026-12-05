@@ -1,0 +1,370 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+:root {
+  --font-size: 16px;
+  /* Dark Theme Default */
+  --background: #0a0b0f;
+  --foreground: #f0f0f0;
+  --card: 15 16 21;
+  --card-foreground: #f0f0f0;
+  --popover: #0f1015;
+  --popover-foreground: #f0f0f0;
+  --primary: 0 255 136;
+  --primary-foreground: #0a0b0f;
+  --secondary: #1a1b20;
+  --secondary-foreground: #f0f0f0;
+  --muted: #1a1b20;
+  --muted-foreground: #888888;
+  --accent: #1a1b20;
+  --accent-foreground: #00ff88;
+  --destructive: #ff4757;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 255, 136, 0.15);
+  --input: #1a1b20;
+  --input-background: #1a1b20;
+  --switch-background: #2a2b30;
+  --ring: #00ff88;
+  --radius: 0.375rem;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: #00ff88;
+  --chart-2: #00d4ff;
+  --chart-3: #ff6b6b;
+  --chart-4: #ffa726;
+  --chart-5: #ab47bc;
+  --sidebar: #0f1015;
+  --sidebar-foreground: #f0f0f0;
+  --sidebar-primary: #00ff88;
+  --sidebar-primary-foreground: #0a0b0f;
+  --sidebar-accent: #1a1b20;
+  --sidebar-accent-foreground: #f0f0f0;
+  --sidebar-border: rgba(0, 255, 136, 0.12);
+  --sidebar-ring: #00ff88;
+  --cyber-green: #00ff88;
+  --cyber-green-dark: #00cc6a;
+  --cyber-blue: #00d4ff;
+  --danger-red: #ff4757;
+  --warning-orange: #ffa726;
+}
+
+.light {
+  /* Blue-ish Corporate Theme */
+  --background: #f0f4f8;
+  /* Alice Blue / Slate-50 mix */
+  --foreground: #1e293b;
+  /* Slate-800 */
+  --card: 255 255 255;
+  --card-foreground: #1e293b;
+  --popover: #ffffff;
+  --popover-foreground: #1e293b;
+  --primary: 37 99 235;
+  /* Royal Blue (Blue-600) */
+  --primary-foreground: #ffffff;
+  --secondary: #e2e8f0;
+  /* Slate-200 */
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  /* Darkened from #64748b */
+  --accent: #dbeafe;
+  /* Blue-100 */
+  --accent-foreground: #2563eb;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #cbd5e1;
+  /* Slate-300 */
+  --input: #e2e8f0;
+  --input-background: #ffffff;
+  --switch-background: #cbd5e1;
+  --ring: #3b82f6;
+  /* Blue-500 */
+  --chart-1: #2563eb;
+  --chart-2: #06b6d4;
+  /* Cyan */
+  --chart-3: #f43f5e;
+  --chart-4: #f59e0b;
+  --chart-5: #8b5cf6;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1e293b;
+  --sidebar-primary: #2563eb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #1e293b;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #3b82f6;
+  --cyber-green: #2563eb;
+  /* Remap 'cyber-green' to blue in light mode for consistency */
+  --cyber-green-dark: #1d4ed8;
+  --cyber-blue: #0ea5e9;
+}
+
+
+
+@layer base {
+
+  html,
+  body {
+    @apply m-0 p-0 overflow-hidden w-full h-full;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+  }
+}
+
+/* Custom scrollbar - Arrows Only */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 24px;
+  /* Wide gutter for separation */
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: transparent;
+  border: none;
+}
+
+/* Scroll Buttons */
+.custom-scrollbar::-webkit-scrollbar-button:single-button:vertical:decrement {
+  display: block;
+  height: 28px;
+  width: 24px;
+  background-color: rgb(var(--primary));
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 15l-6-6-6 6'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: 16px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+
+.custom-scrollbar::-webkit-scrollbar-button:single-button:vertical:increment {
+  display: block;
+  height: 28px;
+  width: 24px;
+  background-color: rgb(var(--primary));
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: 16px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+
+.custom-scrollbar::-webkit-scrollbar-button:hover {
+  opacity: 1;
+}
+
+/* Firefox Support - Hide scrollbar as custom arrows aren't supported */
+.custom-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.6s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-spin {
+  animation: spin 3s linear infinite;
+}
+
+/* Glassmorphism effect */
+.glass {
+  background: rgba(15, 16, 21, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 255, 136, 0.08);
+}
+
+/* Cyber green glow effect */
+.glow-green {
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.15),
+    0 0 20px rgba(0, 255, 136, 0.05);
+}
+
+/* Gradient backgrounds */
+.gradient-primary {
+  background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+}
+
+.gradient-cyber {
+  background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.5s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 255, 136, 0.2);
+  box-shadow: 0 4px 15px rgba(0, 255, 136, 0.05);
+}
+
+/* Text gradient */
+.text-gradient {
+  background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Standardized Glass Card */
+.glass-card {
+  @apply bg-card/70 backdrop-blur-xl border border-border shadow-sm rounded-lg dark:border-primary/10 dark:shadow-glass;
+}
+
+/* Page Layout Container */
+.page-container {
+  @apply p-3 sm:p-4 md:p-6 space-y-3 sm:space-y-4 w-full max-w-full overflow-x-hidden;
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 150s linear infinite;
+}
+
+/* Mobile-optimized inputs */
+@media (max-width: 640px) {
+
+  input,
+  select,
+  textarea,
+  button {
+    font-size: 16px !important;
+    /* Prevents iOS zoom */
+  }
+}
+
+/* Custom WebKit Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--primary) / 0.15);
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--primary) / 0.45);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Firefox scrollbar compatibility */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--primary) / 0.15) transparent;
+}
+
+/* Prevent default browser focus outline on main page wrappers and container layout divs */
+#root:focus,
+body:focus,
+main:focus,
+[tabindex]:focus {
+  outline: none !important;
+}
