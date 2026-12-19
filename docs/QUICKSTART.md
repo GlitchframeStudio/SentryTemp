@@ -7,7 +7,7 @@ This guide will help you get SentryTemp up and running in under 10 minutes.
 Before you begin, ensure you have:
 
 - **Node.js 18+** and **npm 9+** installed
-- **PostgreSQL 12+** (or use Docker)
+- **Docker** (optional, for the container setup). No database server is needed: SentryTemp uses SQLite.
 - **Git** for cloning the repository
 - **Modern web browser** (Chrome, Firefox, Safari, Edge)
 
@@ -37,7 +37,7 @@ Before you begin, ensure you have:
 4. **Access the application**
    - Frontend: http://localhost:3000
    - Backend API: http://localhost:5003
-   - Default login: `admin@sentrytemp.studio` / `admin123`
+   - First run: open the app and create your admin account on the welcome screen (there is no default password).
 
 ### Option 2: Manual Installation
 
@@ -67,12 +67,9 @@ Before you begin, ensure you have:
    npm start
    ```
 
-## Default Credentials
+## First Run
 
-- **Email**: `admin@sentrytemp.studio`
-- **Password**: `admin123`
-
-**Important**: Change these credentials immediately after first login.
+There are no default credentials. The first time you open the app it asks you to create the administrator account (12+ characters, upper case, lower case and a number). That first account becomes the admin; after that, public sign-up is off unless you set `ENABLE_USER_REGISTRATION=true`, and admins create further users from the Admin panel.
 
 ## Key Features Available
 

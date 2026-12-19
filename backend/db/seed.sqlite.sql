@@ -27,15 +27,15 @@ DELETE FROM users;
 DELETE FROM sqlite_sequence;
 
 -- =====================================================
--- USERS (Password: password123)
+-- USERS (demo accounts, sign-in disabled until an admin sets a password)
 -- =====================================================
 INSERT INTO users (id, username, email, password_hash, full_name, role, department, status, last_login, created_at) VALUES
-(1, 'admin', 'admin@sentrytemp.studio', '$2a$12$/UXuRdRKArUbXsVsJW5l9.3txsy82yyisur8E1EYWEdd9lIyAOG5q', 'System Administrator', 'admin', 'IT Security', 'active', datetime('now', '-2 hours'), datetime('now', '-180 days')),
-(2, 'sarah.smith', 'sarah.smith@sentrytemp.studio', '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5ajGZ8p/8VQD6', 'Sarah Smith', 'analyst', 'Security Operations', 'active', datetime('now', '-3 hours'), datetime('now', '-120 days')),
-(3, 'mike.johnson', 'mike.johnson@sentrytemp.studio', '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5ajGZ8p/8VQD6', 'Mike Johnson', 'analyst', 'Network Security', 'active', datetime('now', '-5 hours'), datetime('now', '-90 days')),
-(4, 'jane.wilson', 'jane.wilson@sentrytemp.studio', '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5ajGZ8p/8VQD6', 'Jane Wilson', 'auditor', 'Compliance', 'active', datetime('now', '-6 hours'), datetime('now', '-100 days')),
-(5, 'alex.martinez', 'alex.martinez@sentrytemp.studio', '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5ajGZ8p/8VQD6', 'Alex Martinez', 'user', 'Engineering', 'active', datetime('now', '-1 day'), datetime('now', '-60 days')),
-(6, 'lisa.brown', 'lisa.brown@sentrytemp.studio', '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5ajGZ8p/8VQD6', 'Lisa Brown', 'user', 'Finance', 'active', datetime('now', '-2 days'), datetime('now', '-45 days'));
+(1, 'admin', 'admin@sentrytemp.studio', '!disabled', 'System Administrator', 'admin', 'IT Security', 'active', datetime('now', '-2 hours'), datetime('now', '-180 days')),
+(2, 'sarah.smith', 'sarah.smith@sentrytemp.studio', '!disabled', 'Sarah Smith', 'analyst', 'Security Operations', 'active', datetime('now', '-3 hours'), datetime('now', '-120 days')),
+(3, 'mike.johnson', 'mike.johnson@sentrytemp.studio', '!disabled', 'Mike Johnson', 'analyst', 'Network Security', 'active', datetime('now', '-5 hours'), datetime('now', '-90 days')),
+(4, 'jane.wilson', 'jane.wilson@sentrytemp.studio', '!disabled', 'Jane Wilson', 'auditor', 'Compliance', 'active', datetime('now', '-6 hours'), datetime('now', '-100 days')),
+(5, 'alex.martinez', 'alex.martinez@sentrytemp.studio', '!disabled', 'Alex Martinez', 'user', 'Engineering', 'active', datetime('now', '-1 day'), datetime('now', '-60 days')),
+(6, 'lisa.brown', 'lisa.brown@sentrytemp.studio', '!disabled', 'Lisa Brown', 'user', 'Finance', 'active', datetime('now', '-2 days'), datetime('now', '-45 days'));
 
 -- =====================================================
 -- NETWORK DEVICES

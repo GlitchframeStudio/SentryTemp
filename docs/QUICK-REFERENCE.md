@@ -19,7 +19,7 @@ cd frontend && npm start   # Terminal 2
 # Access Application
 Frontend: http://localhost:3000
 Backend:  http://localhost:5003
-Default:  admin@sentrytemp.studio / admin123
+First run: create your admin account on the welcome screen (no default password)
 ```
 
 ---
@@ -402,7 +402,7 @@ xl: 1280px  /* Extra large */
 
 ```tsx
 // Login
-await authService.login('admin@sentrytemp.studio', 'admin123');
+await authService.login('you@example.com', 'your-password');
 
 // Logout
 authService.logout();

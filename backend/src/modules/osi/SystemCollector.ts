@@ -1,14 +1,18 @@
-﻿
+
 import si from 'systeminformation';
 import { query } from '../../config/database';
 import { socketService } from '../../services/SocketService';
 
 export class SystemCollector {
     private intervalId: NodeJS.Timeout | null = null;
-    private readonly POLL_INTERVAL = 2000; // 2 seconds for higher fidelity
+    private readonly POLL_INTERVAL = 5000;
+    private polling = false;
+    private lastPrune = 0;
+    private readonly PRUNE_EVERY_MS = 60 * 60 * 1000;
+    private readonly KEEP_DAYS = 7;
 
     public start() {
-        console.log('ðŸ–¥ï¸ POSI System Collector: Started');
+        console.log('🖥️ POSI System Collector: Started');
         this.poll(); // Initial poll
         this.intervalId = setInterval(() => this.poll(), this.POLL_INTERVAL);
     }
@@ -17,20 +21,20 @@ export class SystemCollector {
         if (this.intervalId) {
             clearInterval(this.intervalId);
             this.intervalId = null;
-            console.log('ðŸ›‘ OSI System Collector: Stopped');
+            console.log('🛑 OSI System Collector: Stopped');
         }
     }
 
     private async poll() {
+        // A slow poll (e.g. the latency probe) must never overlap the next one.
+        if (this.polling) return;
+        this.polling = true;
         try {
-            console.log('âš¡ Starting System Poll...');
             const cpu = await si.currentLoad();
             const mem = await si.mem();
             const net = await si.networkStats();
             const disk = await si.fsSize();
             const latency = await si.inetLatency('8.8.8.8').catch(() => 20); // Fallback to 20ms if offline
-
-            console.log(`âš¡ Stats Gathered: CPU ${cpu.currentLoad}%, Disk ${disk[0]?.use || 0}%`);
 
             // Aggregate network I/O
 
@@ -81,16 +85,16 @@ export class SystemCollector {
                 });
             }
 
-            // Keep only last 1 hour of metrics to prevent DB bloat (cleanup)
-            // In a real app run this less frequently
-            /*
-            await query(`
-                DELETE FROM system_metrics WHERE recorded_at < datetime('now', '-1 hour')
-            `);
-            */
+            // Keep the metrics table small: drop rows older than KEEP_DAYS, checked hourly.
+            if (Date.now() - this.lastPrune > this.PRUNE_EVERY_MS) {
+                this.lastPrune = Date.now();
+                await query(`DELETE FROM system_metrics WHERE recorded_at < datetime('now', '-${this.KEEP_DAYS} days')`);
+            }
 
         } catch (error) {
-            console.error('âŒ OSI System Poll Error:', error);
+            console.error('OSI System Poll Error:', error);
+        } finally {
+            this.polling = false;
         }
     }
 }

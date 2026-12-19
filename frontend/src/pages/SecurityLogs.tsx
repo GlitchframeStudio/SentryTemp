@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Search, Shield, AlertTriangle, Activity } from 'lucide-react';
 import { motion, Variants } from 'framer-motion';
 import { Input } from '../components/ui/Input';
@@ -26,21 +26,21 @@ export interface LogEntry {
 
 // --- Mock Log Data ---
 const MOCK_LOGS: LogEntry[] = [
-  { id: '1', timestamp: new Date(Date.now() - 120000).toISOString(), severity: 'Critical', source: '185.220.101.42', user: 'Unknown', ip: '185.220.101.42', event: 'SQL Injection Attempt', details: 'Malicious payload detected in /api/auth/login â€” request blocked by WAF.', status: 'Blocked' },
+  { id: '1', timestamp: new Date(Date.now() - 120000).toISOString(), severity: 'Critical', source: '185.220.101.42', user: 'Unknown', ip: '185.220.101.42', event: 'SQL Injection Attempt', details: 'Malicious payload detected in /api/auth/login — request blocked by WAF.', status: 'Blocked' },
   { id: '2', timestamp: new Date(Date.now() - 480000).toISOString(), severity: 'Critical', source: 'Ransomware Scanner', user: 'System', ip: '10.0.2.33', event: 'Ransomware Pattern Detected', details: 'LockBit 3.0 file encryption pattern detected on workstation ws-finance-03.', status: 'Quarantined' },
   { id: '3', timestamp: new Date(Date.now() - 900000).toISOString(), severity: 'Warning', source: '45.33.32.156', user: 'Unknown', ip: '45.33.32.156', event: 'Brute Force SSH', details: '1,240 failed SSH login attempts in 2 minutes from external IP.', status: 'Blocked' },
   { id: '4', timestamp: new Date(Date.now() - 1800000).toISOString(), severity: 'Warning', source: 'DLP Engine', user: 'bob@sentrytemp.studio', ip: '10.0.2.15', event: 'Unauthorized Data Export', details: 'User attempted bulk export of 18 GB of financial records to external USB.', status: 'Blocked' },
-  { id: '5', timestamp: new Date(Date.now() - 3600000).toISOString(), severity: 'Info', source: 'Auth Service', user: 'alice@sentrytemp.studio', ip: '10.0.2.10', event: 'Admin Login', details: 'Successful admin login from trusted IP â€” 2FA verified.', status: 'Allowed' },
+  { id: '5', timestamp: new Date(Date.now() - 3600000).toISOString(), severity: 'Info', source: 'Auth Service', user: 'alice@sentrytemp.studio', ip: '10.0.2.10', event: 'Admin Login', details: 'Successful admin login from trusted IP — 2FA verified.', status: 'Allowed' },
   { id: '6', timestamp: new Date(Date.now() - 5400000).toISOString(), severity: 'Critical', source: '198.51.100.88', user: 'Unknown', ip: '198.51.100.88', event: 'Zero-Day Exploit Attempt', details: 'CVE-2025-1234 exploitation attempt blocked on web server 01.', status: 'Blocked' },
-  { id: '7', timestamp: new Date(Date.now() - 7200000).toISOString(), severity: 'Warning', source: 'Network Monitor', user: 'System', ip: '10.0.2.15', event: 'DNS Exfiltration Detected', details: 'Abnormal DNS query rate from internal workstation â€” 8,400 queries in 10 minutes.', status: 'Flagged' },
-  { id: '8', timestamp: new Date(Date.now() - 9000000).toISOString(), severity: 'Info', source: 'Firewall', user: 'System', ip: '203.0.113.0', event: 'Firewall Rule Updated', details: 'Automatic blacklist update â€” 1,240 new malicious IPs added from threat feeds.', status: 'Allowed' },
-  { id: '9', timestamp: new Date(Date.now() - 10800000).toISOString(), severity: 'Critical', source: '92.118.160.5', user: 'Unknown', ip: '92.118.160.5', event: 'C2 Beacon Detected', details: 'Command & control beacon to known malware infrastructure â€” connection severed.', status: 'Blocked' },
-  { id: '10', timestamp: new Date(Date.now() - 14400000).toISOString(), severity: 'Warning', source: 'IAM System', user: 'charlie@sentrytemp.studio', ip: '10.0.2.20', event: 'Privilege Escalation', details: 'User attempted to escalate privileges using sudo to root â€” denied.', status: 'Blocked' },
-  { id: '11', timestamp: new Date(Date.now() - 18000000).toISOString(), severity: 'Info', source: 'Backup Service', user: 'System', ip: 'localhost', event: 'Backup Completed', details: 'Daily system backup completed successfully â€” 4.1 GB archived to cloud storage.', status: 'Allowed' },
+  { id: '7', timestamp: new Date(Date.now() - 7200000).toISOString(), severity: 'Warning', source: 'Network Monitor', user: 'System', ip: '10.0.2.15', event: 'DNS Exfiltration Detected', details: 'Abnormal DNS query rate from internal workstation — 8,400 queries in 10 minutes.', status: 'Flagged' },
+  { id: '8', timestamp: new Date(Date.now() - 9000000).toISOString(), severity: 'Info', source: 'Firewall', user: 'System', ip: '203.0.113.0', event: 'Firewall Rule Updated', details: 'Automatic blacklist update — 1,240 new malicious IPs added from threat feeds.', status: 'Allowed' },
+  { id: '9', timestamp: new Date(Date.now() - 10800000).toISOString(), severity: 'Critical', source: '92.118.160.5', user: 'Unknown', ip: '92.118.160.5', event: 'C2 Beacon Detected', details: 'Command & control beacon to known malware infrastructure — connection severed.', status: 'Blocked' },
+  { id: '10', timestamp: new Date(Date.now() - 14400000).toISOString(), severity: 'Warning', source: 'IAM System', user: 'charlie@sentrytemp.studio', ip: '10.0.2.20', event: 'Privilege Escalation', details: 'User attempted to escalate privileges using sudo to root — denied.', status: 'Blocked' },
+  { id: '11', timestamp: new Date(Date.now() - 18000000).toISOString(), severity: 'Info', source: 'Backup Service', user: 'System', ip: 'localhost', event: 'Backup Completed', details: 'Daily system backup completed successfully — 4.1 GB archived to cloud storage.', status: 'Allowed' },
   { id: '12', timestamp: new Date(Date.now() - 21600000).toISOString(), severity: 'Warning', source: '101.45.22.33', user: 'Unknown', ip: '101.45.22.33', event: 'Port Scan', details: 'Full TCP SYN scan detected targeting 65,535 ports over 4 seconds.', status: 'Blocked' },
-  { id: '13', timestamp: new Date(Date.now() - 25200000).toISOString(), severity: 'Info', source: 'Auth Service', user: 'diana@sentrytemp.studio', ip: '10.0.2.25', event: 'Password Changed', details: 'User password updated â€” meets complexity requirements.', status: 'Allowed' },
+  { id: '13', timestamp: new Date(Date.now() - 25200000).toISOString(), severity: 'Info', source: 'Auth Service', user: 'diana@sentrytemp.studio', ip: '10.0.2.25', event: 'Password Changed', details: 'User password updated — meets complexity requirements.', status: 'Allowed' },
   { id: '14', timestamp: new Date(Date.now() - 28800000).toISOString(), severity: 'Critical', source: 'AV Engine', user: 'System', ip: '10.0.3.10', event: 'Malware Quarantined', details: 'Trojan.GenericKD.47 detected and quarantined on workstation ws-sales-07.', status: 'Quarantined' },
-  { id: '15', timestamp: new Date(Date.now() - 32400000).toISOString(), severity: 'Info', source: 'Compliance', user: 'System', ip: 'localhost', event: 'GDPR Audit Log', details: 'Scheduled GDPR compliance audit completed â€” 0 violations detected.', status: 'Allowed' },
+  { id: '15', timestamp: new Date(Date.now() - 32400000).toISOString(), severity: 'Info', source: 'Compliance', user: 'System', ip: 'localhost', event: 'GDPR Audit Log', details: 'Scheduled GDPR compliance audit completed — 0 violations detected.', status: 'Allowed' },
 ];
 
 /**

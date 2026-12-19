@@ -1,7 +1,7 @@
-﻿import { query } from '../config/database';
+import { query } from '../config/database';
 
 async function listTables() {
-  console.log('ðŸ” Listing all tables in backend/database/SentryTemp.db:');
+  console.log('🔍 Listing all tables in backend/database/SentryTemp.db:');
   try {
     const res = await query("SELECT name, sql FROM sqlite_master WHERE type='table'");
     for (const row of res.rows) {

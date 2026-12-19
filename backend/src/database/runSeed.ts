@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
  * Database Seed Script
  * Populates the database with realistic test data
@@ -12,7 +12,7 @@ async function runSeed() {
   const client = await pool.connect();
   
   try {
-    console.log('ðŸŒ± Starting database seed...\n');
+    console.log('🌱 Starting database seed...\n');
     
     // Read seed file
     const seedSQL = fs.readFileSync(
@@ -21,7 +21,7 @@ async function runSeed() {
     );
     
     // Execute seed SQL
-    console.log('ðŸ“ Executing seed SQL...');
+    console.log('📝 Executing seed SQL...');
     await client.query(seedSQL);
     
     // Get counts
@@ -36,8 +36,8 @@ async function runSeed() {
       client.query('SELECT COUNT(*) FROM audit_logs')
     ]);
     
-    console.log('\nâœ… Seed completed successfully!\n');
-    console.log('ðŸ“Š Data Summary:');
+    console.log('\n✅ Seed completed successfully!\n');
+    console.log('📊 Data Summary:');
     console.log(`   Users: ${results[0].rows[0].count}`);
     console.log(`   Security Events: ${results[1].rows[0].count}`);
     console.log(`   Data Breaches: ${results[2].rows[0].count}`);
@@ -47,13 +47,11 @@ async function runSeed() {
     console.log(`   DLP Violations: ${results[6].rows[0].count}`);
     console.log(`   Audit Logs: ${results[7].rows[0].count}`);
     
-    console.log('\nðŸ”‘ Test Credentials:');
-    console.log('   Email: admin@SentryTemp.io | Password: password123');
-    console.log('   Email: sarah.smith@SentryTemp.io | Password: password123');
-    console.log('   Email: mike.johnson@SentryTemp.io | Password: password123\n');
+    console.log('\n🔑 Test Credentials:');
+    console.log('   Demo accounts are created with sign-in disabled. Create your admin through the first-run setup screen.');
     
   } catch (error) {
-    console.error('âŒ Seed failed:', error);
+    console.error('❌ Seed failed:', error);
     throw error;
   } finally {
     client.release();

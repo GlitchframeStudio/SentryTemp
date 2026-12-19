@@ -1,4 +1,4 @@
-﻿import crypto from 'crypto';
+import crypto from 'crypto';
 import fs from 'fs/promises';
 import path from 'path';
 
@@ -83,7 +83,7 @@ export class EncryptionService {
       const checksum = crypto.createHash('sha256').update(fileData).digest('hex');
       
       // Log encryption
-      console.log(`âœ… File encrypted: ${path.basename(inputPath)} -> ${filename}`);
+      console.log(`✅ File encrypted: ${path.basename(inputPath)} -> ${filename}`);
       
       return {
         encryptedPath,
@@ -120,7 +120,7 @@ export class EncryptionService {
         decipher.final()
       ]);
       
-      console.log(`âœ… File decrypted: ${path.basename(encryptedPath)}`);
+      console.log(`✅ File decrypted: ${path.basename(encryptedPath)}`);
       
       return decrypted;
     } catch (error) {
@@ -160,7 +160,7 @@ export class EncryptionService {
       // Delete the file
       await fs.unlink(filePath);
       
-      console.log(`âœ… File securely deleted: ${path.basename(filePath)}`);
+      console.log(`✅ File securely deleted: ${path.basename(filePath)}`);
     } catch (error) {
       console.error('Secure delete error:', error);
       throw new Error('Failed to securely delete file');

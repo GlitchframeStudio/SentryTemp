@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import {
     User,
     Mail,
@@ -40,7 +40,7 @@ export function ProfileSettings() {
     });
 
     const [, setIsLoading] = useState(false);
-    // isLoading is set in handleSave â€” kept for potential future use
+    // isLoading is set in handleSave — kept for potential future use
 
     const handleSave = async () => {
         try {
@@ -81,7 +81,7 @@ export function ProfileSettings() {
                             <h2 className="text-2xl font-bold tracking-tight">{profileData.firstName} {profileData.lastName}</h2>
                             <p className="text-muted-foreground flex items-center gap-2">
                                 <span className="font-medium text-foreground">{profileData.role}</span>
-                                <span>â€¢</span>
+                                <span>•</span>
                                 <span>{profileData.department}</span>
                             </p>
                             <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">

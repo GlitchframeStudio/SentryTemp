@@ -1,4 +1,5 @@
-﻿import { query } from '../config/database';
+import { AccessService } from './AccessService';
+import { query } from '../config/database';
 import bcrypt from 'bcryptjs';
 
 /**
@@ -407,25 +408,20 @@ export class AdminService {
       // Check database connection
       const dbCheck = await query('SELECT NOW() as timestamp, version() as version');
       
-      // Get table sizes
-      const tableSizes = await query(`
-        SELECT 
-          schemaname,
-          tablename,
-          pg_size_pretty(pg_total_relation_size(schemaname||'.'||tablename)) AS size,
-          pg_total_relation_size(schemaname||'.'||tablename) AS size_bytes
-        FROM pg_tables
-        WHERE schemaname = 'public'
-        ORDER BY pg_total_relation_size(schemaname||'.'||tablename) DESC
-        LIMIT 10
-      `);
+      // Table row counts (SQLite has no pg_tables / pg_stat_activity)
+      const tableList = await query("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'");
+      const tableSizes = { rows: [] as Array<{ schemaname: string; tablename: string; size: string; size_bytes: number }> };
+      for (const t of tableList.rows) {
+        const name = String(t.name).replace(/[^A-Za-z0-9_]/g, '');
+        const count = await query(`SELECT COUNT(*) as count FROM ${name}`);
+        const rows = parseInt(count.rows[0].count, 10);
+        tableSizes.rows.push({ schemaname: 'main', tablename: name, size: `${rows} rows`, size_bytes: rows });
+      }
+      tableSizes.rows.sort((x, y) => y.size_bytes - x.size_bytes);
+      tableSizes.rows = tableSizes.rows.slice(0, 10);
 
-      // Get active connections
-      const connections = await query(`
-        SELECT COUNT(*) as active_connections
-        FROM pg_stat_activity
-        WHERE state = 'active'
-      `);
+      // SQLite is embedded: a single connection
+      const connections = { rows: [{ active_connections: '1' }] };
 
       return {
         status: 'healthy',

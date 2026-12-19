@@ -1,4 +1,4 @@
-﻿// API Configuration
+// API Configuration
 const getApiBaseUrl = () => {
   const mode = localStorage.getItem('SentryTemp_mode');
   if (mode === 'client') {
@@ -308,7 +308,23 @@ class BaseAPI {
 }
 
 // Authentication API
+export interface AccessStatus {
+  locked: boolean;
+  open: boolean;
+}
+
+export interface MonitoringSettings {
+  watchPaths: string[];
+  networks: string[];
+  folders?: Array<{ path: string; exists: boolean }>;
+}
+
 export class AuthAPI extends BaseAPI {
+  /** Open (no login yet, this machine only) or locked (sign-in required). */
+  async status(): Promise<ApiResponse<AccessStatus>> {
+    return this.get('/auth/status');
+  }
+
   async checkFirstRun(): Promise<ApiResponse<{ isFirstRun: boolean }>> {
     return this.get('/auth/first-run');
   }
@@ -339,7 +355,9 @@ export class AuthAPI extends BaseAPI {
 
   async logout(): Promise<ApiResponse<{ message: string }>> {
     // Pass refresh token if available for proper invalidation
-    return this.post<{ message: string }>('/auth/logout');
+    const response = await this.post<{ message: string }>('/auth/logout');
+    TokenManager.removeToken();
+    return response;
   }
 
   // Changed from /auth/verify to /auth/me to match backend routes
@@ -693,6 +711,20 @@ export class SettingsAPI extends BaseAPI {
 
   async updateSettings(data: any): Promise<ApiResponse<any>> {
     return this.put('/settings', data);
+  }
+
+  /** Folders and networks SentryTemp watches and protects. */
+  async getMonitoring(): Promise<ApiResponse<MonitoringSettings>> {
+    return this.get('/settings/monitoring');
+  }
+
+  async updateMonitoring(data: Partial<MonitoringSettings>): Promise<ApiResponse<MonitoringSettings>> {
+    return this.put('/settings/monitoring', data);
+  }
+
+  /** Suggested folders and the networks this machine is connected to. */
+  async detectMonitoring(): Promise<ApiResponse<{ folders: string[]; networks: Array<{ name: string; cidr: string }> }>> {
+    return this.get('/settings/monitoring/detect');
   }
 }
 

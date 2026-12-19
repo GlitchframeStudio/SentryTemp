@@ -1,11 +1,11 @@
-﻿
+
 import sqlite3 from 'sqlite3';
 import { open } from 'sqlite';
 import path from 'path';
 import fs from 'fs';
 
 async function migrate() {
-    console.log('ðŸ“¦ Starting Migration 003: Add Customers...');
+    console.log('📦 Starting Migration 003: Add Customers...');
 
     try {
         const dbPath = path.resolve(__dirname, '../../SentryTemp.db');
@@ -21,9 +21,9 @@ async function migrate() {
         // but exec supports multiple statements usually.
         await db.exec(sql);
 
-        console.log('âœ… Migration 003 Applied Successfully!');
+        console.log('✅ Migration 003 Applied Successfully!');
     } catch (error) {
-        console.error('âŒ Migration Failed:', error);
+        console.error('❌ Migration Failed:', error);
         process.exit(1);
     }
 }

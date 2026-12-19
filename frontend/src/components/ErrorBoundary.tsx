@@ -1,4 +1,4 @@
-﻿import { Component, ReactNode, ErrorInfo } from 'react';
+import { Component, ReactNode, ErrorInfo } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 
 interface Props {
@@ -12,7 +12,7 @@ interface State {
 }
 
 /**
- * ErrorBoundary â€” wraps individual pages to contain crashes.
+ * ErrorBoundary — wraps individual pages to contain crashes.
  * If a page component throws during render, this shows a friendly
  * error screen instead of a blank white page.
  */

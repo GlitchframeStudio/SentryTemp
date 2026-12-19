@@ -1,8 +1,9 @@
-﻿import bcrypt from 'bcryptjs';
+import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
 import { User, UserService } from './UserService';
 import { getDb } from '../config/database';
+import { getJwtSecret } from '../config/secrets';
 
 // JWT Payload Interface
 interface JWTPayload {
@@ -20,7 +21,9 @@ export interface TokenResponse {
 
 export class AuthService {
   private static readonly BCRYPT_ROUNDS = parseInt(process.env['BCRYPT_ROUNDS'] || '12');
-  private static readonly JWT_SECRET = process.env['JWT_SECRET'] || 'sentrytemp_jwt_secret_change_in_production_2024';
+  private static get JWT_SECRET(): string {
+    return getJwtSecret();
+  }
   private static readonly JWT_EXPIRES_IN = (process.env['JWT_EXPIRES_IN'] || '24h') as string;
   private static readonly REFRESH_TOKEN_EXPIRES_IN = '7d' as string;
 
@@ -274,12 +277,12 @@ export class AuthService {
   }
 
   /**
-   * Refresh access token using refresh token â€” with rotation.
+   * Refresh access token using refresh token — with rotation.
    * The old refresh token is blacklisted immediately after use.
    */
   static async refreshAccessToken(refreshToken: string): Promise<TokenResponse> {
     try {
-      // 1. Check blacklist FIRST â€” reject reused tokens immediately
+      // 1. Check blacklist FIRST — reject reused tokens immediately
       const blacklisted = await this.isTokenBlacklisted(refreshToken);
       if (blacklisted) {
         throw new Error('Refresh token has already been used. Please log in again.');

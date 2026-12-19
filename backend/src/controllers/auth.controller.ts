@@ -1,23 +1,37 @@
-﻿import { Request, Response } from 'express';
+import { Request, Response } from 'express';
 import { AuthService } from '../services/AuthService';
 import { UserService } from '../services/UserService';
 import { AuditLogService } from '../services/AuditLogService';
 import { AuthRequest } from '../middleware/auth.middleware';
+import { AccessService } from '../services/AccessService';
 import crypto from 'crypto';
 /**
  * AuthController - Handles user authentication, registration, and first-run setup
  */
 export class AuthController {
     /**
-     * Check if this is a fresh install (no users exist)
+     * Access status for the UI: is the app open (no login yet) or locked?
+     * `open` is only true for requests from this machine.
      */
-    static async checkFirstRun(req: Request, res: Response) {
+    static async status(req: Request, res: Response) {
         try {
-            const count = await UserService.countUsers();
+            const locked = await AccessService.isLocked();
             res.json({
                 success: true,
-                isFirstRun: count === 0
+                locked,
+                open: !locked && AccessService.isLoopback(req)
             });
+        } catch (error) {
+            console.error('Error checking access status:', error);
+            res.status(500).json({ success: false, error: 'Database error' });
+        }
+    }
+
+    /** Kept for older clients: a fresh install is an app with no admin login yet. */
+    static async checkFirstRun(req: Request, res: Response) {
+        try {
+            const locked = await AccessService.isLocked();
+            res.json({ success: true, isFirstRun: !locked });
         } catch (error) {
             console.error('Error checking first run state:', error);
             res.status(500).json({ success: false, error: 'Database error' });
@@ -25,7 +39,29 @@ export class AuthController {
     }
 
     static async register(req: Request, res: Response) {
-        const { username, email, password, fullName, role, department } = req.body;
+        const { username, email, password, fullName, firstName, lastName, department } = req.body;
+
+        // Registration policy:
+        //  - While the app is open (no admin login yet) the first account becomes the admin,
+        //    and only from this machine. That is what locks the app.
+        //  - Afterwards self-registration is off unless ENABLE_USER_REGISTRATION=true,
+        //    and self-registered accounts are always plain users.
+        //  - The role is never taken from the request.
+        const locked = await AccessService.isLocked();
+        if (!locked && !AccessService.isLoopback(req)) {
+            return res.status(403).json({
+                success: false,
+                error: 'The first account can only be created from the machine SentryTemp runs on.'
+            });
+        }
+        if (locked && process.env['ENABLE_USER_REGISTRATION'] !== 'true') {
+            return res.status(403).json({
+                success: false,
+                error: 'Registration is disabled. Ask an administrator to create your account.'
+            });
+        }
+        const role = locked ? 'user' : 'admin';
+        const resolvedFullName = fullName || [firstName, lastName].filter(Boolean).join(' ') || username;
 
         // Check if user already exists
         const existingUser = await UserService.findByEmail(email);
@@ -49,10 +85,12 @@ export class AuthController {
             username,
             email,
             password,
-            fullName,
-            role: role || 'user',
+            fullName: resolvedFullName,
+            role,
             department
         });
+
+        AccessService.invalidate();
 
         // Log registration
         await AuditLogService.createLog({

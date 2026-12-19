@@ -1,12 +1,16 @@
 import { readFileSync, existsSync, unlinkSync } from 'fs';
 import { join } from 'path';
 import { getDb } from '../config/database';
+import { getDbPath } from '../config/paths';
+import { ensureSchemaUpgrades } from '../config/dbBootstrap';
 
 const SCHEMA_FILE = join(__dirname, '../../db/schema.sqlite.sql');
 const SEED_FILE = join(__dirname, '../../db/seed.sqlite.sql');
-const DB_FILE = join(__dirname, '../../database/SentryTemp.db');
+const DB_FILE = getDbPath();
 
 async function initSqlite() {
+    // This script seeds explicitly below; stop the auto-bootstrap from seeding too.
+    process.env['SEED_DEMO_DATA'] = 'false';
     console.log('🚀 Initializing SQLite Database...');
 
     try {
@@ -51,8 +55,9 @@ async function initSqlite() {
             console.log('✅ Seeding completed successfully.');
         }
 
+        await ensureSchemaUpgrades(db);
         console.log('🎉 SQLite Database setup completed.');
-        console.log(`📁 Location: backend/database/SentryTemp.db`);
+        console.log(`📁 Location: ${DB_FILE}`);
     } catch (error) {
         console.error('❌ Initialization failed:', error);
     }

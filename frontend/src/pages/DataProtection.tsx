@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Shield, Lock } from 'lucide-react';
 import { securityAPI } from '../services/api';
 import { motion, Variants } from 'framer-motion';
@@ -21,11 +21,11 @@ import {
 
 // --- Mock Fallback Data ---
 const MOCK_ACTIVITIES = [
-  { time: '14:32:10', user: 'alice@sentrytemp.studio', action: 'File Access', file: '/secure/contracts/Q4-2025.pdf', location: 'HQ Office â€” Berlin', size: '2.4 MB', risk: 'low' as const },
-  { time: '14:28:55', user: 'bob@sentrytemp.studio', action: 'Bulk Export', file: '/hr/employee_records.xlsx', location: 'Remote â€” VPN', size: '18.7 MB', risk: 'high' as const },
+  { time: '14:32:10', user: 'alice@sentrytemp.studio', action: 'File Access', file: '/secure/contracts/Q4-2025.pdf', location: 'HQ Office — Berlin', size: '2.4 MB', risk: 'low' as const },
+  { time: '14:28:55', user: 'bob@sentrytemp.studio', action: 'Bulk Export', file: '/hr/employee_records.xlsx', location: 'Remote — VPN', size: '18.7 MB', risk: 'high' as const },
   { time: '14:21:03', user: 'system', action: 'Scheduled Backup', file: '/backups/daily-snapshot.tar.gz', location: 'Cloud Storage', size: '4.1 GB', risk: 'low' as const },
-  { time: '14:15:47', user: 'charlie@sentrytemp.studio', action: 'File Modify', file: '/legal/nda_template_v3.docx', location: 'HQ Office â€” Berlin', size: '512 KB', risk: 'medium' as const },
-  { time: '14:09:22', user: 'diana@sentrytemp.studio', action: 'Unauthorized Read', file: '/finance/budget_2026.xlsx', location: 'Unknown â€” 185.23.44.11', size: '3.2 MB', risk: 'high' as const },
+  { time: '14:15:47', user: 'charlie@sentrytemp.studio', action: 'File Modify', file: '/legal/nda_template_v3.docx', location: 'HQ Office — Berlin', size: '512 KB', risk: 'medium' as const },
+  { time: '14:09:22', user: 'diana@sentrytemp.studio', action: 'Unauthorized Read', file: '/finance/budget_2026.xlsx', location: 'Unknown — 185.23.44.11', size: '3.2 MB', risk: 'high' as const },
 ];
 
 const MOCK_POLICIES = [
@@ -247,7 +247,7 @@ export function DataProtection() {
   if (error) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '60vh', gap: 16, color: '#94a3b8' }}>
-        <span style={{ color: '#f87171', fontSize: '1rem' }}>âš  {error}</span>
+        <span style={{ color: '#f87171', fontSize: '1rem' }}>⚠ {error}</span>
         <button
           onClick={() => { setError(null); setLoading(true); }}
           style={{ padding: '8px 20px', background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: 8, color: '#f87171', cursor: 'pointer' }}
@@ -273,7 +273,7 @@ export function DataProtection() {
             <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-foreground truncate tracking-tight">Data Protection</h2>
             <span className="text-[10px] sm:text-xs md:text-sm text-muted-foreground flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              DLP Systems â€¢ Data Surveillance â€¢ Backup integrity
+              DLP Systems • Data Surveillance • Backup integrity
             </span>
           </div>
         </div>

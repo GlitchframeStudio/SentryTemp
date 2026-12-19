@@ -26,7 +26,7 @@
 
 ## Overview
 
-**SentryTemp** is an open-source cybersecurity monitoring, network diagnostics, and data loss prevention (DLP) application built with **React 18**, **TypeScript**, **Node.js / Express**, **SQLite / PostgreSQL**, and **Tauri** (for native desktop packaging).
+**SentryTemp** is an open-source cybersecurity monitoring, network diagnostics, and data loss prevention (DLP) application built with **React 18**, **TypeScript**, **Node.js / Express**, **SQLite**, and **Tauri** (for native desktop packaging).
 
 It runs either as a **browser-based web app** (local Node.js or Docker Compose) or as a **standalone native desktop app** (Tauri shell bundling the React UI with a compiled Node.js backend sidecar).
 
@@ -40,7 +40,7 @@ It runs either as a **browser-based web app** (local Node.js or Docker Compose) 
 - **Security Audit Logs:** Centralizes searchable authentication, admin, and system audit logs with export support.
 - **AI Security Triage:** Analyzes security events and predictions in a dedicated AI Integration view (configurable via `.env`).
 - **Authentication & Role-Based Access:** JWT + HttpOnly cookie authentication (`bcrypt` password hashing, refresh tokens, rate limiting, Helmet security headers, and multi-environment support).
-- **Database Support:** Uses **SQLite** (`backend/database/SentryTemp.db`) out of the box with automatic schema initialization and mock seed data, or **PostgreSQL 12+** for production deployments.
+- **Database:** **SQLite**, created automatically on first start (set `DB_FILE` to choose where; set `SEED_DEMO_DATA=true` for demo data). The PostgreSQL SQL files in `database/` are reference schemas only: the API does not run on PostgreSQL yet.
 
 ---
 
@@ -165,7 +165,7 @@ SentryTemp/
 │   │   └── pages/            # 16+ operational security views
 │   └── src-tauri/            # Native Desktop App (Tauri + Rust + sidecar)
 ├── backend/                  # Node.js + Express + TypeScript REST API
-│   └── src/                  # Controllers, services, auth & SQLite/Postgres
+│   └── src/                  # Controllers, services, auth & SQLite
 ├── database/                 # SQL schemas & setup scripts
 ├── docs/                     # Technical documentation
 ├── Promo art/                # Brand & product showcase artwork
@@ -180,7 +180,7 @@ SentryTemp/
 
 ### Prerequisites
 - **Node.js 18+** & **npm 9+**
-- **SQLite** (default, zero setup) or **PostgreSQL 12+**
+- Nothing else: SQLite is built in and needs no setup
 - **Docker & Docker Compose** (optional)
 - **Rust / Cargo** (optional, only needed to compile native desktop installers locally)
 
@@ -190,24 +190,39 @@ SentryTemp/
 # 1. Install all dependencies (root, frontend, backend)
 npm run install:all
 
-# 2. Initialize the SQLite database
-npm run db:setup
+# 2. (Optional) copy the config template, every setting has a default
+cp backend/.env.example backend/.env
 
-# 3. Copy environment configuration
-cp .env.example .env
-
-# 4. Start both Frontend and Backend
+# 3. Start frontend and backend
 npm start
 ```
 
 - **Frontend:** `http://localhost:3001`
 - **Backend API:** `http://localhost:5003`
 
+The database is created on first start. Open the frontend and the welcome screen asks you to **create your admin account**. There is no default password. Want demo data to look around? Start once with `SEED_DEMO_DATA=true` (demo accounts cannot sign in).
+
 ### 2. Run with Docker
 
 ```bash
-docker-compose up --build -d
+docker compose up --build -d
 ```
+
+- **Web UI:** `http://localhost:3000`
+- **API:** `http://localhost:5003`
+- Data lives in the `sentrytemp_data` volume. Configuration is read from `.env` (see `.env.example`).
+
+### Security notes
+
+- The **first account created on a fresh install becomes the admin**. Do not expose a brand-new instance to the internet before you have created it.
+- Further self-registration is off by default (`ENABLE_USER_REGISTRATION=false`); new accounts are always plain users, admins create the rest.
+- Set your own `JWT_SECRET` (32+ characters) for production. If unset, a random one is generated once and stored beside the database.
+- The API docs at `/api/docs` are off in production unless `ENABLE_API_DOCS=true`.
+- Run behind HTTPS (a reverse proxy is fine). Login cookies are marked `Secure` in production.
+
+### Privacy
+
+SentryTemp does not phone home. The only outbound request the app makes on its own is the **optional** update sign-up: if you type an email on the welcome screen or in the Support dialog, that address is sent to `glitchframe.studio` (change or disable it with `VITE_UPDATES_WEBHOOK_URL`). The AI assistant only contacts the provider you configure.
 
 ### Desktop App (Tauri)
 

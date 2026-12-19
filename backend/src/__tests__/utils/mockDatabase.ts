@@ -4,7 +4,7 @@
  */
 
 import { query } from '../../config/database';
-import { QueryResult } from 'pg';
+type QueryResult<T = any> = { rows: T[]; rowCount: number | null; command?: string; oid?: number; fields?: any[] };
 
 // Get the mocked query function
 export const mockQuery = query as jest.MockedFunction<typeof query>;

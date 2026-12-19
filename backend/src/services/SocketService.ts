@@ -1,6 +1,9 @@
-﻿
+
 import { Server as SocketIOServer, Socket } from 'socket.io';
 import { Server as HttpServer } from 'http';
+import jwt from 'jsonwebtoken';
+import { getJwtSecret } from '../config/secrets';
+import { AccessService } from './AccessService';
 
 /**
  * Socket Service
@@ -29,9 +32,36 @@ export class SocketService {
 
         this.io = new SocketIOServer(server, {
             cors: {
-                origin: ['http://localhost:3000', 'http://localhost:3001'],
+                origin: (process.env['CORS_ORIGINS'] ||
+                    'http://localhost:3000,http://localhost:3001,http://127.0.0.1:3000,http://127.0.0.1:3001')
+                    .split(',')
+                    .map((o) => o.trim())
+                    .filter(Boolean),
                 methods: ['GET', 'POST'],
                 credentials: true
+            }
+        });
+
+        // Live telemetry follows the same rule as the API: open on this machine until an
+        // admin login exists, then a valid session token is required.
+        this.io.use(async (socket, next) => {
+            try {
+                const header = socket.handshake.headers.authorization;
+                const cookieToken = /(?:^|;\s*)SentryTemp_token=([^;]+)/.exec(socket.handshake.headers.cookie || '')?.[1];
+                const token =
+                    (socket.handshake.auth && (socket.handshake.auth as any).token) ||
+                    (header && header.startsWith('Bearer ') ? header.slice(7) : undefined) ||
+                    (cookieToken ? decodeURIComponent(cookieToken) : undefined);
+
+                if (!token) {
+                    const open = AccessService.isLoopback({ socket: socket.request.socket, ip: socket.handshake.address } as any)
+                        && !(await AccessService.isLocked());
+                    return open ? next() : next(new Error('Authentication required'));
+                }
+                jwt.verify(token, getJwtSecret());
+                return next();
+            } catch {
+                return next(new Error('Authentication failed'));
             }
         });
 
@@ -45,7 +75,7 @@ export class SocketService {
             });
         });
 
-        console.log('ðŸ”Œ SocketService Initialized');
+        console.log('🔌 SocketService Initialized');
     }
 
     /**

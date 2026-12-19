@@ -1,5 +1,9 @@
-﻿import { Request, Response } from 'express';
+import { Request, Response } from 'express';
+import fs from 'fs';
+import si from 'systeminformation';
 import { pool } from '../config/database';
+import { defaultWatchPaths, loadMonitoringConfig, saveMonitoringConfig } from '../config/monitoringConfig';
+import { osiService } from '../modules/osi/OSIService';
 
 export class SettingsController {
     /**
@@ -57,6 +61,54 @@ export class SettingsController {
         } catch (error) {
             console.error('Error updating settings:', error);
             res.status(500).json({ success: false, error: 'Failed to update settings' });
+        }
+    }
+
+    /**
+     * What is watched and protected: folders and networks.
+     */
+    static async getMonitoring(_req: Request, res: Response): Promise<void> {
+        const config = loadMonitoringConfig();
+        res.json({
+            success: true,
+            data: {
+                ...config,
+                folders: config.watchPaths.map((p) => ({ path: p, exists: fs.existsSync(p) }))
+            }
+        });
+    }
+
+    static async updateMonitoring(req: Request, res: Response): Promise<void> {
+        try {
+            const { watchPaths, networks } = req.body || {};
+            if (watchPaths !== undefined && !Array.isArray(watchPaths)) throw new Error('watchPaths must be a list');
+            if (networks !== undefined && !Array.isArray(networks)) throw new Error('networks must be a list');
+            const saved = saveMonitoringConfig({ watchPaths, networks });
+            osiService.reloadConfig();
+            res.json({ success: true, data: saved });
+        } catch (error) {
+            res.status(400).json({ success: false, error: error instanceof Error ? error.message : 'Invalid settings' });
+        }
+    }
+
+    /** Suggestions for the setup screen: common folders and the networks this machine is on. */
+    static async detectMonitoring(_req: Request, res: Response): Promise<void> {
+        try {
+            const interfaces = await si.networkInterfaces();
+            const list = Array.isArray(interfaces) ? interfaces : [interfaces];
+            const networks = list
+                .filter((i) => i.ip4 && !i.internal && i.ip4subnet)
+                .map((i) => {
+                    const bits = i.ip4subnet.split('.').reduce((n, o) => n + Number(o).toString(2).replace(/0/g, '').length, 0);
+                    const base = i.ip4.split('.').map(Number);
+                    const mask = i.ip4subnet.split('.').map(Number);
+                    const net = base.map((b, idx) => b & (mask[idx] ?? 0)).join('.');
+                    return { name: i.iface, cidr: `${net}/${bits}` };
+                });
+            res.json({ success: true, data: { folders: defaultWatchPaths(), networks } });
+        } catch (error) {
+            console.error('Error detecting network:', error);
+            res.json({ success: true, data: { folders: defaultWatchPaths(), networks: [] } });
         }
     }
 }

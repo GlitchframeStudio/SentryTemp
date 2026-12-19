@@ -1,4 +1,4 @@
-﻿import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Terminal as TerminalIcon, Minimize2, Trash2, Info, X, ChevronRight } from 'lucide-react';
 import { cn } from '../../components/ui/utils';
@@ -224,7 +224,7 @@ Available Commands:
             case 'edit':
                 if (!args[0]) { addOutput('error', 'Usage: edit <file> <new_content>', fullCommand); break; }
                 const editFile = args[0];
-                // Very basic mock edit â€” args.slice(1) joins the rest as content
+                // Very basic mock edit — args.slice(1) joins the rest as content
                 addOutput('success', `Updated ${editFile} (Simulation)`, fullCommand);
                 break;
 

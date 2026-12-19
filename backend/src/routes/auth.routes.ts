@@ -1,4 +1,4 @@
-﻿import { Router } from 'express';
+import { Router } from 'express';
 import { AuthController } from '../controllers/auth.controller';
 import { authLimiter } from '../middleware/rateLimiter.middleware';
 import { validate, loginSchema, registerSchema } from '../middleware/validation.middleware';
@@ -17,6 +17,8 @@ const router = Router();
  *       200:
  *         description: First run status
  */
+router.get('/status', asyncHandler(AuthController.status));
+
 router.get('/first-run', asyncHandler(AuthController.checkFirstRun));
 
 /**

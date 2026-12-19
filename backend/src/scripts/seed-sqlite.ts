@@ -1,8 +1,8 @@
-﻿import { getDb } from '../config/database';
+import { getDb } from '../config/database';
 import bcrypt from 'bcryptjs';
 
 async function seedSqlite() {
-  console.log('ðŸš€ Initializing and Seeding SQLite Database...');
+  console.log('🚀 Initializing and Seeding SQLite Database...');
 
   try {
     const db = await getDb();
@@ -35,7 +35,7 @@ async function seedSqlite() {
     for (const table of tablesToDrop) {
       await db.run(`DROP TABLE IF EXISTS ${table}`);
     }
-    console.log('ðŸ—‘ï¸ Cleaned up old tables.');
+    console.log('🗑️ Cleaned up old tables.');
 
     // Re-enable foreign key constraints
     await db.run('PRAGMA foreign_keys = ON');
@@ -402,16 +402,17 @@ async function seedSqlite() {
       )
     `);
 
-    console.log('âœ… Created all SQLite tables successfully.');
+    console.log('✅ Created all SQLite tables successfully.');
 
     // 3. SEEDING MOCK DATA
-    console.log('ðŸŒ± Seeding database...');
+    console.log('🌱 Seeding database...');
 
     // Hashed password
-    const hashedAdminPassword = await bcrypt.hash('SecureAdmin@123!', 10);
-    const hashedUserPassword = await bcrypt.hash('SecureUser@123!', 10);
-    const hashedWorkerPassword = await bcrypt.hash('SecureWorker@123!', 10);
-    const hashedGenericPassword = await bcrypt.hash('password123', 10);
+    // Demo accounts get a disabled password hash: they cannot sign in until an admin sets a password.
+    const hashedAdminPassword = '!disabled';
+    const hashedUserPassword = '!disabled';
+    const hashedWorkerPassword = '!disabled';
+    const hashedGenericPassword = '!disabled';
 
     // Users
     await db.run(`
@@ -580,10 +581,10 @@ async function seedSqlite() {
       ('LOCAL_HOST', 'FILE_CREATE', 'D:\\Backups\\db_backup_2026-06-22.sql', 1073741824, 'mysqldump', 'low', datetime('now', '-7 hours'), '{"user": "db_admin"}')
     `);
 
-    console.log('âœ… Seeding completed successfully!');
+    console.log('✅ Seeding completed successfully!');
 
   } catch (error) {
-    console.error('âŒ Schema initialization and seeding failed:', error);
+    console.error('❌ Schema initialization and seeding failed:', error);
     throw error;
   }
 }

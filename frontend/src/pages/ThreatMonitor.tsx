@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Shield, BarChart as BarChartIcon, Globe } from 'lucide-react';
 import { ThreatAlert } from '../components/icons';
 import { motion, Variants } from 'framer-motion';
@@ -20,9 +20,9 @@ import { securityAPI } from '../services/api';
 const MOCK_THREATS = [
   { id: '1', type: 'SQL Injection', severity: 'Critical', source: '185.220.101.42', location: 'Frankfurt, DE', firstSeen: new Date(Date.now() - 3600000).toISOString(), lastActivity: new Date().toISOString(), affectedSystems: 3, description: 'Automated SQL injection attack targeting authentication endpoints.', status: 'Active' },
   { id: '2', type: 'Ransomware', severity: 'Critical', source: '45.33.32.156', location: 'Moscow, RU', firstSeen: new Date(Date.now() - 7200000).toISOString(), lastActivity: new Date().toISOString(), affectedSystems: 7, description: 'LockBit 3.0 variant attempting lateral movement through SMB shares.', status: 'Investigating' },
-  { id: '3', type: 'Brute Force', severity: 'High', source: '203.0.113.88', location: 'Shenzhen, CN', firstSeen: new Date(Date.now() - 1800000).toISOString(), lastActivity: new Date().toISOString(), affectedSystems: 1, description: 'Credential stuffing attack on admin portal â€” 4,200 attempts in 30 minutes.', status: 'Active' },
+  { id: '3', type: 'Brute Force', severity: 'High', source: '203.0.113.88', location: 'Shenzhen, CN', firstSeen: new Date(Date.now() - 1800000).toISOString(), lastActivity: new Date().toISOString(), affectedSystems: 1, description: 'Credential stuffing attack on admin portal — 4,200 attempts in 30 minutes.', status: 'Active' },
   { id: '4', type: 'Phishing', severity: 'High', source: 'spoofed@sentrytemp-security.net', location: 'Unknown', firstSeen: new Date(Date.now() - 5400000).toISOString(), lastActivity: new Date().toISOString(), affectedSystems: 2, description: 'Spear-phishing campaign targeting finance department credentials.', status: 'Investigating' },
-  { id: '5', type: 'DDoS', severity: 'Medium', source: '198.51.100.0/24', location: 'Distributed', firstSeen: new Date(Date.now() - 900000).toISOString(), lastActivity: new Date().toISOString(), affectedSystems: 1, description: 'Layer 7 DDoS targeting public API gateway â€” 85k req/s peak.', status: 'Blocked' },
+  { id: '5', type: 'DDoS', severity: 'Medium', source: '198.51.100.0/24', location: 'Distributed', firstSeen: new Date(Date.now() - 900000).toISOString(), lastActivity: new Date().toISOString(), affectedSystems: 1, description: 'Layer 7 DDoS targeting public API gateway — 85k req/s peak.', status: 'Blocked' },
 ];
 
 const MOCK_INTELLIGENCE = [
@@ -36,9 +36,9 @@ const MOCK_INTELLIGENCE = [
 
 const MOCK_PREDICTIONS = [
   { threat: 'Credential Stuffing Escalation', probability: 87, timeframe: '< 6 hours', reasoning: 'Pattern analysis indicates 4x increase in failed login attempts from previously flagged IP ranges.' },
-  { threat: 'Ransomware Lateral Movement', probability: 74, timeframe: '< 24 hours', reasoning: 'Detected reconnaissance scans on SMB/445 from compromised host â€” classic pre-encryption behavior.' },
-  { threat: 'Data Exfiltration via DNS', probability: 62, timeframe: '2â€“4 days', reasoning: 'Abnormal DNS query volume and subdomain entropy suggest covert channel establishment.' },
-  { threat: 'Insider Threat â€” Finance Dept', probability: 41, timeframe: '1 week', reasoning: 'Behavioral baseline deviation detected: off-hours bulk file access by 3 accounts.' },
+  { threat: 'Ransomware Lateral Movement', probability: 74, timeframe: '< 24 hours', reasoning: 'Detected reconnaissance scans on SMB/445 from compromised host — classic pre-encryption behavior.' },
+  { threat: 'Data Exfiltration via DNS', probability: 62, timeframe: '2–4 days', reasoning: 'Abnormal DNS query volume and subdomain entropy suggest covert channel establishment.' },
+  { threat: 'Insider Threat — Finance Dept', probability: 41, timeframe: '1 week', reasoning: 'Behavioral baseline deviation detected: off-hours bulk file access by 3 accounts.' },
 ];
 
 /**

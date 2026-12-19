@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import QRCode from 'react-qr-code';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
@@ -43,7 +43,7 @@ export function MobileConnection() {
                                         <CheckCircle className="h-8 w-8 text-green-500" />
                                     </div>
                                     <h3 className="text-lg font-semibold text-foreground">Device Connected</h3>
-                                    <p className="text-sm text-muted-foreground mt-1">iPhone 15 Pro â€¢ SentryTemp Mobile v2.1</p>
+                                    <p className="text-sm text-muted-foreground mt-1">iPhone 15 Pro • SentryTemp Mobile v2.1</p>
                                     <div className="flex justify-center gap-2 mt-4">
                                         <Badge variant="outline" className="text-green-400 border-green-500/30">Encrypted</Badge>
                                         <Badge variant="outline" className="text-blue-400 border-blue-500/30">Active</Badge>

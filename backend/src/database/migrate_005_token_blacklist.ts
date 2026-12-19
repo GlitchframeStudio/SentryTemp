@@ -1,8 +1,8 @@
-﻿import { getDb } from '../config/database';
+import { getDb } from '../config/database';
 
 /**
  * Migration 005: Add token_blacklist table for refresh token rotation.
- * A blacklisted refresh token cannot be reused â€” even if unexpired.
+ * A blacklisted refresh token cannot be reused — even if unexpired.
  */
 export async function runMigration005() {
   const db = await getDb();

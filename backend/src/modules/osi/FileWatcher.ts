@@ -1,21 +1,23 @@
-﻿
+
 import chokidar, { FSWatcher } from 'chokidar';
 import path from 'path';
 import fs from 'fs';
 import { query } from '../../config/database';
 import { socketService } from '../../services/SocketService';
+import { loadMonitoringConfig } from '../../config/monitoringConfig';
 
 export class FileWatcher {
     private watcher: FSWatcher | null = null;
-    private readonly WATCH_PATHS = [
-        path.join(process.env['USERPROFILE'] || '', 'Documents'),
-        path.join(process.env['USERPROFILE'] || '', 'Downloads')
-    ];
-
     public start() {
-        console.log('ðŸ‘ï¸ OSI File Watcher: Started');
+        console.log('👁️ OSI File Watcher: Started');
 
-        this.watcher = chokidar.watch(this.WATCH_PATHS, {
+        const watchPaths = loadMonitoringConfig().watchPaths.filter((p) => fs.existsSync(p));
+        if (watchPaths.length === 0) {
+            console.log('OSI File Watcher: no folders configured (Settings > Monitoring)');
+            return;
+        }
+
+        this.watcher = chokidar.watch(watchPaths, {
             ignored: /(^|[\/\\])\../, // ignore dotfiles
             persistent: true,
             ignoreInitial: true,
@@ -25,10 +27,16 @@ export class FileWatcher {
         });
 
         this.watcher
-            .on('error', error => console.error(`âš ï¸ OSI Watcher Error: ${error}`))
+            .on('error', error => console.error(`⚠️ OSI Watcher Error: ${error}`))
             .on('add', path => this.logEvent('FILE_CREATED', path))
             .on('change', path => this.logEvent('FILE_MODIFIED', path))
             .on('unlink', path => this.logEvent('FILE_DELETED', path));
+    }
+
+    /** Apply changed folder settings without restarting the server. */
+    public restart() {
+        this.stop();
+        this.start();
     }
 
     public stop() {
@@ -40,7 +48,7 @@ export class FileWatcher {
 
     private async logEvent(type: string, filePath: string) {
         try {
-            console.log(`ðŸ“‚ OSI Event: ${type} -> ${filePath}`);
+            console.log(`📂 OSI Event: ${type} -> ${filePath}`);
 
             let size = 0;
             try {
@@ -65,7 +73,7 @@ export class FileWatcher {
             });
 
         } catch (error) {
-            console.error('âŒ OSI File Log Error:', error);
+            console.error('❌ OSI File Log Error:', error);
         }
     }
 }

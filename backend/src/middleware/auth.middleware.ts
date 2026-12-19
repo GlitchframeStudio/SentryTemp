@@ -1,5 +1,7 @@
-﻿import { Request, Response, NextFunction } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
+import { getJwtSecret } from '../config/secrets';
+import { AccessService } from '../services/AccessService';
 
 /**
  * Extended Request interface with user info
@@ -42,20 +44,21 @@ export const authenticate = async (
     }
 
     if (!token) {
+      // Open mode: no login account exists yet, so this machine gets full access.
+      if (AccessService.isLoopback(req) && !(await AccessService.isLocked())) {
+        req.user = { ...AccessService.OPEN_USER };
+        next();
+        return;
+      }
       res.status(401).json({
         success: false,
-        error: 'No token provided'
+        error: 'Sign in required'
       });
       return;
     }
 
     // Verify token
-    const JWT_SECRET = process.env['JWT_SECRET'];
-    if (!JWT_SECRET) {
-      console.error('CRITICAL: JWT_SECRET is missing.');
-      res.status(500).json({ success: false, error: 'Internal Server Error' });
-      return;
-    }
+    const JWT_SECRET = getJwtSecret();
 
     try {
       const decoded = jwt.verify(token, JWT_SECRET) as JWTPayload;
@@ -150,7 +153,7 @@ export const optionalAuth = async (
       return;
     }
 
-    const JWT_SECRET = process.env['JWT_SECRET'];
+    const JWT_SECRET = getJwtSecret();
     if (!JWT_SECRET) {
       console.error('CRITICAL: JWT_SECRET is missing.');
       next();

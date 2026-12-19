@@ -1,4 +1,4 @@
-﻿import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
@@ -122,7 +122,7 @@ export function AIChatInterface() {
             const hasSearch = mcpServers.find(s => s.name === 'Brave Search' && s.status === 'connected');
             if (!hasSearch) {
                 await new Promise(r => setTimeout(r, 600));
-                addAiMessage("âš ï¸ **Error:** 'Brave Search' MCP tool is currently disconnected. Please enable it in the Control Center to perform web research.");
+                addAiMessage("⚠️ **Error:** 'Brave Search' MCP tool is currently disconnected. Please enable it in the Control Center to perform web research.");
                 setIsTyping(false);
                 return;
             }
@@ -327,7 +327,7 @@ export function AIChatInterface() {
                                             </div>
                                             {msg.toolCall.status === 'complete' && (
                                                 <div className="mt-1 ml-4 text-[10px] text-emerald-400/70 font-mono border-l border-white/10 pl-2">
-                                                    âœ” Task completed successfully
+                                                    ✔ Task completed successfully
                                                 </div>
                                             )}
                                         </div>
@@ -430,7 +430,7 @@ export function AIChatInterface() {
                         <div className="mt-2 text-[10px] text-muted-foreground flex items-center justify-between px-1">
                             <div className="flex items-center gap-2">
                                 <Terminal className="h-3 w-3 text-primary/50" />
-                                <span>SentryTemp OSI â€¢ Provider: <span className="text-primary font-medium uppercase">{provider}</span></span>
+                                <span>SentryTemp OSI • Provider: <span className="text-primary font-medium uppercase">{provider}</span></span>
                             </div>
                             <div className="flex gap-2">
                                 <span className="hover:text-primary cursor-pointer transition-colors">/scan</span>

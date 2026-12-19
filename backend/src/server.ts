@@ -1,4 +1,4 @@
-﻿import express from 'express';
+import express from 'express';
 import { createServer } from 'http';
 import { Server as SocketIOServer } from 'socket.io';
 import dotenv from 'dotenv';
@@ -27,6 +27,7 @@ import assetRoutes from './routes/asset.routes';
 import adminRoutes from './routes/admin.routes';
 import customerRoutes from './routes/customer.routes';
 import settingsRoutes from './routes/settings.routes';
+import { authenticate } from './middleware/auth.middleware';
 
 // Load environment variables
 dotenv.config();
@@ -82,11 +83,11 @@ app.use('/api/auth', authRoutes);
 
 // General API routes (with standard rate limiting)
 app.use('/api', apiLimiter);
-app.use('/api/monitoring', monitoringRoutes);
-app.use('/api/security', securityRoutes);
-app.use('/api/assets', assetRoutes);
+app.use('/api/monitoring', authenticate, monitoringRoutes);
+app.use('/api/security', authenticate, securityRoutes);
+app.use('/api/assets', authenticate, assetRoutes);
 app.use('/api/admin', adminRoutes);
-app.use('/api/customers', customerRoutes);
+app.use('/api/customers', authenticate, customerRoutes);
 app.use('/api/settings', settingsRoutes);
 
 // Health check
@@ -127,38 +128,41 @@ app.use((_req, res) => {
 });
 
 // Start server
-const PORT = process.env['PORT'] || 5003;
+const PORT = Number(process.env['PORT']) || 5003;
+// Listen on this machine only by default. Set HOST=0.0.0.0 to serve other devices
+// (Docker does this and publishes the port on 127.0.0.1 only).
+const HOST = process.env['HOST'] || '127.0.0.1';
 
 async function startServer() {
   try {
     // Test database connection
-    console.log('ðŸ” Testing database connection...');
+    console.log('🔍 Testing database connection...');
     const dbConnected = await testConnection();
 
     if (!dbConnected) {
-      console.log('âš ï¸  Warning: Database connection failed. Some features may not work properly.');
-      console.log('ðŸ’¡ To set up the database, run: npm run setup:db');
+      console.log('⚠️  Warning: Database connection failed. Some features may not work properly.');
+      console.log('💡 To set up the database, run: npm run setup:db');
     }
 
     // Start HTTP server
-    server.listen(PORT, () => {
-      console.log('ðŸš€ SentryTemp Enterprise API Server Started');
+    server.listen(PORT, HOST, () => {
+      console.log('🚀 SentryTemp Enterprise API Server Started');
       console.log('=====================================');
-      console.log(`ðŸ“ Server URL: http://localhost:${PORT}`);
-      console.log(`ðŸ“Š Dashboard: http://localhost:3000`);
-      console.log(`ðŸ”Œ WebSocket: ws://localhost:${PORT}`);
-      console.log(`âœ… Health Check: http://localhost:${PORT}/health`);
-      console.log(`ðŸ“– API Documentation: http://localhost:${PORT}/api`);
+      console.log(`📍 Server URL: http://${HOST === '127.0.0.1' ? 'localhost' : HOST}:${PORT}`);
+      console.log(`📊 Dashboard: http://localhost:3000`);
+      console.log(`🔌 WebSocket: ws://localhost:${PORT}`);
+      console.log(`✅ Health Check: http://localhost:${PORT}/health`);
+      console.log(`📖 API Documentation: http://localhost:${PORT}/api`);
       console.log('=====================================');
 
       if (dbConnected) {
-        console.log('âœ… Database: Connected');
+        console.log('✅ Database: Connected');
       } else {
-        console.log('âš ï¸  Database: Not Connected');
+        console.log('⚠️  Database: Not Connected');
       }
 
-      console.log(`ðŸŒ Environment: ${process.env['NODE_ENV'] || 'development'}`);
-      console.log('ðŸ”’ Security: Helmet + Rate Limiting Enabled');
+      console.log(`🌍 Environment: ${process.env['NODE_ENV'] || 'development'}`);
+      console.log('🔒 Security: Helmet + Rate Limiting Enabled');
       console.log('Server is ready to accept connections');
 
       // Start SentryTemp OSI Sensors
@@ -166,7 +170,7 @@ async function startServer() {
     });
 
   } catch (error) {
-    console.error('âŒ Failed to start server:', error);
+    console.error('❌ Failed to start server:', error);
     process.exit(1);
   }
 }
@@ -192,7 +196,7 @@ app.use((req, res) => {
 
 // Global error handler
 app.use((err: any, req: any, res: any, next: any) => {
-  console.error('ðŸ’¥ Unhandled Error:', err);
+  console.error('💥 Unhandled Error:', err);
 
   res.status(err.status || 500).json({
     error: err.name || 'Internal Server Error',
@@ -205,17 +209,17 @@ app.use((err: any, req: any, res: any, next: any) => {
 
 // Handle graceful shutdown
 process.on('SIGINT', () => {
-  console.log('\nðŸ›‘ Received SIGINT. Shutting down gracefully...');
+  console.log('\n🛑 Received SIGINT. Shutting down gracefully...');
   server.close(() => {
-    console.log('âœ… Server closed');
+    console.log('✅ Server closed');
     process.exit(0);
   });
 });
 
 process.on('SIGTERM', () => {
-  console.log('\nðŸ›‘ Received SIGTERM. Shutting down gracefully...');
+  console.log('\n🛑 Received SIGTERM. Shutting down gracefully...');
   server.close(() => {
-    console.log('âœ… Server closed');
+    console.log('✅ Server closed');
     process.exit(0);
   });
 });

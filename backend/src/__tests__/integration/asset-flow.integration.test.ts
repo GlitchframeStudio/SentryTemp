@@ -5,7 +5,7 @@
 
 import request from 'supertest';
 import express, { Express } from 'express';
-import assetsRoutes from '../../routes/assets.routes';
+import assetsRoutes from '../../routes/asset.routes';
 
 describe('Asset Management Integration Tests', () => {
   let app: Express;

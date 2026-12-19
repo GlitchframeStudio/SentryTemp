@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Search, Download, ShieldAlert, UserCog, Settings, Key, RefreshCw, Loader2, Server } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { securityAPI } from '../../services/api';
@@ -140,7 +140,7 @@ export function AuditLogViewer() {
                                     </div>
                                     <div className="text-xs text-muted-foreground mt-0.5 flex gap-3">
                                         <span>by <span className="text-foreground">{log.user}</span></span>
-                                        <span>â€¢</span>
+                                        <span>•</span>
                                         <span>{log.ip}</span>
                                     </div>
                                 </div>

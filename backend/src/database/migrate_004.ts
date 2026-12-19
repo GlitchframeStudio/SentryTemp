@@ -1,11 +1,11 @@
-﻿
+
 import sqlite3 from 'sqlite3';
 import { open } from 'sqlite';
 import path from 'path';
 import fs from 'fs';
 
 async function migrate() {
-    console.log('ðŸ“¦ Starting Migration 004: Threat Intelligence...');
+    console.log('📦 Starting Migration 004: Threat Intelligence...');
 
     try {
         const dbPath = path.resolve(__dirname, '../../SentryTemp.db');
@@ -20,9 +20,9 @@ async function migrate() {
         // SQLite exec runs multiple statements if separated by semicolons
         await db.exec(sql);
 
-        console.log('âœ… Migration 004 Applied Successfully!');
+        console.log('✅ Migration 004 Applied Successfully!');
     } catch (error) {
-        console.error('âŒ Migration Failed:', error);
+        console.error('❌ Migration Failed:', error);
         process.exit(1);
     }
 }

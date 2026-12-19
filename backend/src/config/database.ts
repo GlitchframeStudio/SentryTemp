@@ -1,8 +1,11 @@
-﻿import sqlite3 from 'sqlite3';
+import sqlite3 from 'sqlite3';
 import { open, Database } from 'sqlite';
 import path from 'path';
 import fs from 'fs';
 import dotenv from 'dotenv';
+import { getDbPath, getDataDir } from './paths';
+import { toSqlite } from './sqlCompat';
+import { bootstrapDatabase } from './dbBootstrap';
 
 // Load env vars if not already loaded
 dotenv.config();
@@ -11,8 +14,8 @@ dotenv.config();
 sqlite3.verbose();
 
 let dbPromise: Promise<Database> | null = null;
-const DB_DIR = path.resolve(__dirname, '../../database');
-const DB_PATH = path.join(DB_DIR, 'SentryTemp.db');
+const DB_DIR = getDataDir();
+const DB_PATH = getDbPath();
 
 export const getDb = async () => {
     if (!dbPromise) {
@@ -24,6 +27,7 @@ export const getDb = async () => {
             filename: DB_PATH,
             driver: sqlite3.Database
         }).then(async (db) => {
+            await bootstrapDatabase(db);
             return db;
         });
     }
@@ -38,7 +42,7 @@ export const query = async (text: string, params: any[] = []) => {
         const newParams: any[] = [];
         let paramIndex = 0;
 
-        const sqliteText = text.replace(/\$(\d+)/g, (match, index) => {
+        const sqliteText = toSqlite(text).replace(/\$(\d+)/g, (match, index) => {
             const paramIdx = parseInt(index, 10) - 1; // $1 is index 0
             if (paramIdx >= 0 && paramIdx < params.length) {
                 newParams.push(params[paramIdx]);

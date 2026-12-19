@@ -1,4 +1,4 @@
-﻿
+
 import { SystemCollector } from './SystemCollector';
 import { NetworkScanner } from './NetworkScanner';
 import { FileWatcher } from './FileWatcher';
@@ -20,6 +20,11 @@ class OSIService {
         this.networkScanner.start();
         this.fileWatcher.start();
         console.log('✅ SentryTemp OSI: Fully Operational');
+    }
+
+    /** Re-read Settings > Monitoring (watched folders) after a change. */
+    public reloadConfig() {
+        this.fileWatcher.restart();
     }
 
     public stop() {

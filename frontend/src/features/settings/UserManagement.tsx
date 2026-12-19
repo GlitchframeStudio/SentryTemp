@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
@@ -7,11 +7,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Label } from '../../components/ui/Label';
 import { useAuth } from '../../contexts/AuthContext';
 import { adminAPI, User } from '../../services/api';
+import { CreateLoginForm } from './CreateLoginForm';
 import { UserPlus, Shield, User as UserIcon, Trash2, Edit2, Loader2, RefreshCw } from 'lucide-react';
 import { toast } from 'sonner';
 
 export function UserManagement() {
-    const { user: currentUser } = useAuth();
+    const { user: currentUser, isOpenMode } = useAuth();
     const [users, setUsers] = useState<User[]>([]);
     const [loading, setLoading] = useState(true);
     const [isAddOpen, setIsAddOpen] = useState(false);
@@ -128,6 +129,27 @@ export function UserManagement() {
         }
     };
 
+    if (isOpenMode) {
+        return (
+            <Card>
+                <CardContent className="space-y-4 p-6">
+                    <div>
+                        <h3 className="flex items-center gap-2 text-lg font-semibold">
+                            <Shield className="h-5 w-5 text-primary" /> This installation is open
+                        </h3>
+                        <p className="mt-1 text-sm text-muted-foreground">
+                            Nobody has to sign in, and only this computer can use SentryTemp. Create the admin login to lock it.
+                            After that you can add profiles here: Analyst (worker), Auditor (read-only) and User (basic).
+                        </p>
+                    </div>
+                    <div className="max-w-sm">
+                        <CreateLoginForm onDone={() => { toast.success('Login created. SentryTemp is now locked.'); fetchUsers(); }} />
+                    </div>
+                </CardContent>
+            </Card>
+        );
+    }
+
     if (currentUser?.role !== 'admin') {
         return (
             <Card className="glass-card">
@@ -145,9 +167,9 @@ export function UserManagement() {
                 <div>
                     <h3 className="text-lg font-semibold flex items-center gap-2">
                         <UserIcon className="w-5 h-5 text-primary" />
-                        Worker accounts
+                        Profiles
                     </h3>
-                    <p className="text-sm text-muted-foreground">Manage employees and system administrators.</p>
+                    <p className="text-sm text-muted-foreground">Admin, analyst (worker), auditor and user profiles.</p>
                 </div>
                 <div className="flex items-center gap-2">
                     <Button variant="outline" size="sm" onClick={fetchUsers} disabled={loading} className="gap-2">
@@ -159,7 +181,7 @@ export function UserManagement() {
                         <DialogTrigger asChild>
                             <Button size="sm" className="gap-2 bg-primary/20 hover:bg-primary text-white transition-colors shadow-none border-0">
                                 <UserPlus className="w-4 h-4" />
-                                Add Worker
+                                Add Profile
                             </Button>
                         </DialogTrigger>
                         <DialogContent className="sm:max-w-md border-primary/20 bg-card/95 backdrop-blur-xl">
@@ -193,8 +215,10 @@ export function UserManagement() {
                                                 <SelectValue placeholder="Select role" />
                                             </SelectTrigger>
                                             <SelectContent>
-                                                <SelectItem value="user">Worker</SelectItem>
-                                                <SelectItem value="admin">Admin</SelectItem>
+                                                <SelectItem value="admin">Admin (full access)</SelectItem>
+                                                <SelectItem value="analyst">Analyst (worker)</SelectItem>
+                                                <SelectItem value="auditor">Auditor (read-only)</SelectItem>
+                                                <SelectItem value="user">User (basic)</SelectItem>
                                             </SelectContent>
                                         </Select>
                                     </div>
@@ -240,8 +264,10 @@ export function UserManagement() {
                                                     <SelectValue placeholder="Select role" />
                                                 </SelectTrigger>
                                                 <SelectContent>
-                                                    <SelectItem value="user">Worker</SelectItem>
-                                                    <SelectItem value="admin">Admin</SelectItem>
+                                                    <SelectItem value="admin">Admin (full access)</SelectItem>
+                                                    <SelectItem value="analyst">Analyst (worker)</SelectItem>
+                                                    <SelectItem value="auditor">Auditor (read-only)</SelectItem>
+                                                    <SelectItem value="user">User (basic)</SelectItem>
                                                 </SelectContent>
                                             </Select>
                                         </div>
@@ -312,8 +338,10 @@ export function UserManagement() {
                                                     <SelectValue />
                                                 </SelectTrigger>
                                                 <SelectContent>
-                                                    <SelectItem value="user">Worker</SelectItem>
-                                                    <SelectItem value="admin">Admin</SelectItem>
+                                                    <SelectItem value="admin">Admin (full access)</SelectItem>
+                                                    <SelectItem value="analyst">Analyst (worker)</SelectItem>
+                                                    <SelectItem value="auditor">Auditor (read-only)</SelectItem>
+                                                    <SelectItem value="user">User (basic)</SelectItem>
                                                 </SelectContent>
                                             </Select>
                                         </td>

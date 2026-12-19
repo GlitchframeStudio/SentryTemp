@@ -1,6 +1,7 @@
-﻿import { Router, Request, Response } from 'express';
+import { Router, Request, Response } from 'express';
 import { AdminService } from '../services/AdminService';
 import { authenticate, adminOnly } from '../middleware/auth.middleware';
+import { AccessService } from '../services/AccessService';
 import { asyncHandler } from '../middleware/error.middleware';
 
 const router = Router();
@@ -8,6 +9,11 @@ const router = Router();
 // Apply authentication and admin authorization to all routes
 router.use(authenticate);
 router.use(adminOnly);
+// Account changes can lock or unlock the app: refresh the cached state afterwards.
+router.use((req, res, next) => {
+  if (req.method !== 'GET') res.on('finish', () => AccessService.invalidate());
+  next();
+});
 
 /**
  * @swagger
@@ -478,7 +484,7 @@ router.patch('/settings/:key', async (req: Request, res: Response) => {
     // Import query lazily to keep route file clean
     const { query } = await import('../config/database');
 
-    // Upsert into system_settings â€” insert or update if key already exists
+    // Upsert into system_settings — insert or update if key already exists
     await query(
       `INSERT INTO system_settings (setting_key, setting_value, setting_type, description, updated_at)
        VALUES ($1, $2, 'string', 'Admin-managed setting', datetime('now'))

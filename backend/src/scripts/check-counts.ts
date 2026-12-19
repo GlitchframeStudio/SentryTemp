@@ -1,4 +1,4 @@
-﻿import { query } from '../config/database';
+import { query } from '../config/database';
 
 async function checkCounts() {
   const tables = [
@@ -16,7 +16,7 @@ async function checkCounts() {
     'system_settings'
   ];
 
-  console.log('ðŸ“Š SQLite Database Row Counts:');
+  console.log('📊 SQLite Database Row Counts:');
   for (const table of tables) {
     try {
       const res = await query(`SELECT COUNT(*) as count FROM ${table}`);

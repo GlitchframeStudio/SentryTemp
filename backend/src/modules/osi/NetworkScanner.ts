@@ -1,6 +1,7 @@
-﻿
+
 import si from 'systeminformation';
 import { query } from '../../config/database';
+import { isMonitoredAddress } from '../../config/monitoringConfig';
 
 export class NetworkScanner {
     private intervalId: NodeJS.Timeout | null = null;
@@ -41,7 +42,7 @@ export class NetworkScanner {
             // Get Active Connections (Netstat)
             const connections = await si.networkConnections();
             for (const conn of connections) {
-                if (conn.peerAddress && conn.peerAddress !== '127.0.0.1' && conn.peerAddress !== '0.0.0.0') {
+                if (conn.peerAddress && conn.peerAddress !== '127.0.0.1' && conn.peerAddress !== '0.0.0.0' && isMonitoredAddress(conn.peerAddress)) {
                     // Register remote peer as a device (naive discovery)
                     // In a real scanner we would ping/nmap
                     await this.upsertDevice({

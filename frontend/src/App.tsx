@@ -1,4 +1,4 @@
-﻿import { Routes, Route, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Routes, Route, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
 import { Command } from '@tauri-apps/plugin-shell';
 import { useAuth, AuthProvider } from './contexts/AuthContext';
@@ -18,13 +18,14 @@ import { AdminPanel } from './pages/AdminPanel';
 import { AIIntegration } from './pages/AIIntegration';
 import { Notifications } from './pages/Notifications';
 import { SetupWizard } from './pages/SetupWizard';
+import { Login } from './pages/Login';
 import Customers from './pages/Customers';
 import { ScrollToTop } from './components/ScrollToTop';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
 // Layout component to wrap authenticated pages
 const AppLayout = () => {
-  const { logout } = useAuth();
+  const { logout, isOpenMode } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
@@ -51,8 +52,13 @@ const AppLayout = () => {
   };
 
   const handleLogout = async () => {
+    // Open mode has no session to end.
+    if (isOpenMode) {
+      navigate('/dashboard');
+      return;
+    }
     await logout();
-    navigate('/setup');
+    navigate('/login');
   };
 
   return (
@@ -70,18 +76,7 @@ const AppLayout = () => {
 
 // Protected Route Wrapper
 const ProtectedRoute = () => {
-  const { isAuthenticated, isLoading } = useAuth();
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-background dark flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-10 w-10 sm:h-12 sm:w-12 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-sm sm:text-base text-muted-foreground">Loading SentryTemp...</p>
-        </div>
-      </div>
-    );
-  }
+  const { isAuthenticated, isLoading, isOpenMode } = useAuth();
 
   // Effect to spawn the backend sidecar if applicable
   const sidecarRef = useRef<Awaited<ReturnType<typeof Command.prototype.spawn>> | null>(null);
@@ -96,7 +91,7 @@ const ProtectedRoute = () => {
           sidecarRef.current = child;
           console.log('SentryTemp Enterprise API Sidecar Spawned (PID:', child.pid, ')');
 
-          // Poll for backend readiness (up to 10 retries Ã— 500ms = 5s)
+          // Poll for backend readiness (up to 10 retries × 500ms = 5s)
           const baseUrl = localStorage.getItem('SentryTemp_server_ip')
             ? `http://${localStorage.getItem('SentryTemp_server_ip')}:5003`
             : 'http://localhost:5003';
@@ -106,7 +101,7 @@ const ProtectedRoute = () => {
               const res = await fetch(`${baseUrl}/api/health`, { signal: AbortSignal.timeout(800) });
               if (res.ok) { console.log('Backend ready after', attempt + 1, 'attempt(s)'); break; }
             } catch {
-              // Not ready yet â€” wait before retrying
+              // Not ready yet — wait before retrying
             }
             await new Promise(r => setTimeout(r, 500));
           }
@@ -127,12 +122,26 @@ const ProtectedRoute = () => {
     return undefined;
   }, [isAuthenticated]);
 
-  return isAuthenticated ? <AppLayout /> : <Navigate to="/setup" replace />;
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background dark flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-10 w-10 sm:h-12 sm:w-12 border-b-2 border-primary mx-auto mb-4"></div>
+          <p className="text-sm sm:text-base text-muted-foreground">Loading SentryTemp...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  // Open mode, first launch: walk through the setup first.
+  if (isOpenMode && !localStorage.getItem('SentryTemp_onboarded')) return <Navigate to="/setup" replace />;
+  return <AppLayout />;
 };
 
 function AppContent() {
   const { user } = useAuth();
-  // Block restricted routes for both 'analyst' and 'user' roles â€” only 'admin' gets full access
+  // Block restricted routes for both 'analyst' and 'user' roles — only 'admin' gets full access
   const isRestrictedRole = user?.role === 'analyst' || user?.role === 'user';
   const isAdmin = user?.role === 'admin';
 
@@ -141,12 +150,11 @@ function AppContent() {
       <ScrollToTop />
       <Routes>
         <Route path="/setup" element={<SetupWizard />} />
+        <Route path="/login" element={<Login />} />
 
         {/* Protected Routes */}
         <Route element={<ProtectedRoute />}>
-          <Route path="/" element={
-            localStorage.getItem('SentryTemp_mode') ? <Navigate to="/dashboard" replace /> : <Navigate to="/setup" replace />
-          } />
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<ErrorBoundary pageName="Dashboard"><Dashboard /></ErrorBoundary>} />
           <Route path="/threats" element={<ErrorBoundary pageName="Threat Monitor"><ThreatMonitor /></ErrorBoundary>} />
           <Route path="/data-protection" element={<ErrorBoundary pageName="Data Protection"><DataProtection /></ErrorBoundary>} />
@@ -156,7 +164,7 @@ function AppContent() {
           <Route path="/notifications" element={<ErrorBoundary pageName="Notifications"><Notifications /></ErrorBoundary>} />
           <Route path="/logs" element={<ErrorBoundary pageName="Security Logs"><SecurityLogs /></ErrorBoundary>} />
 
-          {/* Admin-only restricted routes â€” analyst and user are blocked */}
+          {/* Admin-only restricted routes — analyst and user are blocked */}
           <Route path="/network" element={!isRestrictedRole ? <ErrorBoundary pageName="Network Monitor"><NetworkMonitor /></ErrorBoundary> : <Navigate to="/dashboard" replace />} />
           <Route path="/assets" element={!isRestrictedRole ? <ErrorBoundary pageName="Asset Manager"><AssetManager /></ErrorBoundary> : <Navigate to="/dashboard" replace />} />
           <Route path="/customers" element={!isRestrictedRole ? <ErrorBoundary pageName="Customers"><Customers /></ErrorBoundary> : <Navigate to="/dashboard" replace />} />

@@ -1,4 +1,4 @@
-﻿
+
 import { useState } from 'react';
 import {
   AIConfiguration,
@@ -7,7 +7,8 @@ import {
   SystemSettings,
   GeneralSettings,
   SecuritySettings,
-  UserManagement
+  UserManagement,
+  MonitoringSettings
 } from '../features/settings';
 import { Button } from '../components/ui/Button';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -43,7 +44,8 @@ export function Settings({ initialTab: propInitialTab }: { initialTab?: string }
     { id: 'security', label: 'Security', icon: Shield, component: SecuritySettings },
     { id: 'notifications', label: 'Notifications', icon: Bell, component: NotificationPreferences },
     ...(user?.role === 'admin' ? [
-      { id: 'users', label: 'User Management', icon: User, component: UserManagement },
+      { id: 'monitoring', label: 'Monitoring', icon: Monitor, component: MonitoringSettings },
+      { id: 'users', label: 'Profiles & Login', icon: User, component: UserManagement },
       { id: 'system', label: 'System', icon: Database, component: SystemSettings }
     ] : []),
     { id: 'ai', label: 'AI Assistance', icon: Monitor, component: AIConfiguration }

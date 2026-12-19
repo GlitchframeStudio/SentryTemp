@@ -1,4 +1,5 @@
-﻿import { useEffect, useState, useRef, useCallback } from 'react';
+import { TokenManager } from '../services/api';
+import { useEffect, useState, useRef, useCallback } from 'react';
 import { io, Socket } from 'socket.io-client';
 
 export interface WebSocketMessage {
@@ -32,6 +33,8 @@ export function useWebSocket(url: string) {
 
     const socket = io(baseUrl, {
       transports: ['websocket', 'polling'],
+      withCredentials: true,
+      auth: (cb) => cb({ token: TokenManager.getToken() }),
       reconnectionDelayMax: 5000,
     });
 

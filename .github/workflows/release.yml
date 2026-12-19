@@ -38,7 +38,7 @@ jobs:
           cp -r backend/dist release-web/backend/dist
           cp backend/package.json backend/package-lock.json release-web/backend/
           cp -r backend/db release-web/backend/db
-          cp -r database release-web/database
+          [ -d database ] && cp -r database release-web/database || true
           cp docker-compose.yml Dockerfile .env.example LICENSE README.md release-web/
           cd release-web && zip -r "../SentryTemp-${{ github.ref_name }}-Web-Stack.zip" .
 

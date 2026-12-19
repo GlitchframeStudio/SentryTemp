@@ -143,9 +143,7 @@ npm start
 
 - **Frontend**: http://localhost:3000
 - **Backend API**: http://localhost:5003
-- **Default Login**: 
-  - Email: `admin@sentrytemp.studio`
-  - Password: `admin123`
+- **First run**: create your admin account on the welcome screen (there is no default password)
 
 ### 2.2 Environment Configuration
 
@@ -1140,17 +1138,9 @@ export function ProtectedRoute({ children }) {
 />
 ```
 
-### 8.4 Default Test Accounts
+### 8.4 Test Accounts
 
-```typescript
-// Admin account
-Email: admin@sentrytemp.studio
-Password: admin123
-
-// Regular user account
-Email: user@sentrytemp.studio
-Password: user123
-```
+There are no built-in accounts. Create your admin on first run, then add test users from the Admin panel. With `SEED_DEMO_DATA=true` the database also contains demo accounts, but their sign-in is disabled.
 
 ---
 

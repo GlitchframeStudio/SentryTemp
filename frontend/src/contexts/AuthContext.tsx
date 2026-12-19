@@ -8,6 +8,8 @@ interface AuthState {
   isLoading: boolean;
   error: string | null;
   isDemoMode: boolean;
+  /** True while no login exists: this machine has full access without signing in. */
+  isOpenMode: boolean;
 }
 
 interface AuthContextType extends AuthState {
@@ -34,7 +36,8 @@ type AuthAction =
   | { type: 'SET_USER'; payload: User }
   | { type: 'SET_LOADING'; payload: boolean }
   | { type: 'CLEAR_ERROR' }
-  | { type: 'SET_DEMO_MODE'; payload: boolean };
+  | { type: 'SET_DEMO_MODE'; payload: boolean }
+  | { type: 'OPEN_MODE' };
 
 // Initial state
 const getInitialState = (): AuthState => {
@@ -44,6 +47,7 @@ const getInitialState = (): AuthState => {
     isLoading: true, // Start in loading state
     error: null,
     isDemoMode: false,
+    isOpenMode: false,
   };
 };
 
@@ -58,10 +62,26 @@ function authReducer(state: AuthState, action: AuthAction): AuthState {
         isLoading: true,
         error: null,
       };
+    case 'OPEN_MODE':
+      return {
+        ...state,
+        user: {
+          id: 0,
+          username: 'local',
+          email: 'local@localhost',
+          role: 'admin',
+          created_at: new Date().toISOString()
+        } as User,
+        isAuthenticated: true,
+        isOpenMode: true,
+        isLoading: false,
+        error: null,
+      };
     case 'LOGIN_SUCCESS':
       return {
         ...state,
         user: action.payload,
+        isOpenMode: false,
         isAuthenticated: true,
         isLoading: false,
         error: null,
@@ -128,22 +148,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // Check for existing session on mount
   useEffect(() => {
     const initAuth = async () => {
-      const mode = localStorage.getItem('SentryTemp_mode');
-      if (mode) {
-        try {
-          // Always try to verify token via HttpOnly cookie on boot if mode is set
-          const response = await authAPI.verifyToken();
-          if (response.data) {
-            dispatch({ type: 'LOGIN_SUCCESS', payload: response.data as User });
-          } else {
-            dispatch({ type: 'LOGIN_FAILURE', payload: 'Session expired' });
-          }
-        } catch (error) {
-          dispatch({ type: 'LOGIN_FAILURE', payload: 'Session error' });
-        }
-      } else {
-        dispatch({ type: 'SET_LOADING', payload: false });
+      // 1. Open mode: no admin login exists yet, so this machine is let straight in.
+      const status = await authAPI.status();
+      if (status.data && status.data.locked === false && status.data.open) {
+        dispatch({ type: 'OPEN_MODE' });
+        return;
       }
+
+      // 2. Locked: restore the session from the cookie or stored token if there is one.
+      try {
+        const response = await authAPI.verifyToken();
+        if (response.data) {
+          dispatch({ type: 'LOGIN_SUCCESS', payload: response.data as User });
+          return;
+        }
+      } catch {
+        // fall through to signed-out
+      }
+      dispatch({ type: 'LOGOUT' });
     };
     initAuth();
   }, []);

@@ -5,6 +5,35 @@ All notable changes to SentryTemp will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+- All `/api/security`, `/api/monitoring`, `/api/assets` and `/api/customers` routes now require a valid login. Writes need an admin or analyst role.
+- Self-registration can no longer create admins. The first account on a fresh install becomes the admin; later sign-up is off unless `ENABLE_USER_REGISTRATION=true`, and always creates plain users.
+- Removed the shared default admin password. The welcome screen now creates your own admin account (or signs you in). Demo accounts have sign-in disabled.
+- Removed the hardcoded JWT secret fallback. Without `JWT_SECRET`, a random per-install secret is generated and stored next to the database. Placeholder secrets are rejected.
+- Live telemetry sockets require a valid token. Socket origins follow `CORS_ORIGINS`.
+- Swagger UI is hidden in production unless `ENABLE_API_DOCS=true`.
+- New admin users get a random one-time password instead of a shared constant.
+- Fonts are bundled instead of loaded from Google Fonts.
+- Updated dependencies with non-breaking security fixes.
+
+### Fixed
+- The database schema is created automatically on first start (Docker, desktop and `npm start` no longer need a manual `db:setup`).
+- `DB_FILE` is honoured.
+- Log search, DLP stats, breach lists, failed-login list, admin user search, admin stats, system health, network stats and traffic no longer fail on SQLite.
+- Active-threat endpoint no longer crashes on SQLite timestamps.
+- Frontend lockfile was out of sync, which broke `npm ci` and the Docker build.
+- Dockerfile and Compose rewritten for what the app really uses (SQLite, one container). Postgres and Redis were never used at runtime.
+- Garbled emoji in server logs.
+
+### Added
+- Access-control and SQL compatibility regression tests (`npm run test:security` in `backend`).
+- CI workflow: type-check, build and tests on every push and pull request.
+
+### Removed
+- Leftover debug scripts.
+
 ## [1.0.0] - 2026-12-05
 
 ### Added

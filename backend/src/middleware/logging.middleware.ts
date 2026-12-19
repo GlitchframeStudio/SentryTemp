@@ -1,4 +1,4 @@
-﻿import { Request, Response, NextFunction } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import morgan from 'morgan';
 // Type augmentation is applied globally via express.d.ts in types folder
 
@@ -73,7 +73,7 @@ export const requestLogger = (
   const startTime = Date.now();
   
   // Log request details
-  console.log('ðŸ“¨ Incoming Request:', {
+  console.log('📨 Incoming Request:', {
     timestamp: new Date().toISOString(),
     method: req.method,
     url: req.originalUrl,
@@ -86,7 +86,7 @@ export const requestLogger = (
   // Add response time tracking
   _res.on('finish', () => {
     const duration = Date.now() - startTime;
-    console.log('âœ… Request Completed:', {
+    console.log('✅ Request Completed:', {
       method: req.method,
       url: req.originalUrl,
       status: _res.statusCode,
@@ -107,7 +107,7 @@ export const errorLogger = (
   _res: Response,
   next: NextFunction
 ): void => {
-  console.error('âŒ Error:', {
+  console.error('❌ Error:', {
     timestamp: new Date().toISOString(),
     method: req.method,
     url: req.originalUrl,
@@ -132,7 +132,7 @@ export const securityLogger = (
   details: Record<string, any>,
   req?: Request
 ): void => {
-  console.warn('ðŸ”’ Security Event:', {
+  console.warn('🔒 Security Event:', {
     timestamp: new Date().toISOString(),
     event,
     details,
@@ -155,7 +155,7 @@ export const authLogger = (
   req: Request,
   details?: Record<string, any>
 ): void => {
-  const logLevel = action === 'failed-login' ? 'âš ï¸' : 'ðŸ”';
+  const logLevel = action === 'failed-login' ? '⚠️' : '🔐';
   
   console.log(`${logLevel} Auth Event:`, {
     timestamp: new Date().toISOString(),

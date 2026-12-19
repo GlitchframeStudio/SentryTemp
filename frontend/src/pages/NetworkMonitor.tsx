@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, Component, ErrorInfo, ReactNode } from 'react';
+import { useState, useEffect, Component, ErrorInfo, ReactNode } from 'react';
 import { Network, AlertTriangle } from 'lucide-react'; // Added AlertTriangle
 import { motion, Variants } from 'framer-motion';
 
@@ -23,7 +23,7 @@ const MOCK_NETWORK_STATS = [
 const MOCK_DEVICES = [
   { id: 1, name: 'Core Router', hostname: 'router-01.lan', ip_address: '10.0.0.1', mac_address: '00:1A:2B:3C:4D:5E', device_type: 'router', status: 'active', risk_level: 'low', owner: 'IT Dept', location: 'Server Room A', blocked: false, isolated: false, last_seen: new Date().toISOString() },
   { id: 2, name: 'Web Server 01', hostname: 'web-01.lan', ip_address: '10.0.1.10', mac_address: '00:2A:3B:4C:5D:6E', device_type: 'server', status: 'active', risk_level: 'low', owner: 'DevOps', location: 'Server Room A', blocked: false, isolated: false, last_seen: new Date().toISOString() },
-  { id: 3, name: 'Workstation â€” Alice', hostname: 'ws-alice.lan', ip_address: '10.0.2.15', mac_address: '00:3A:4B:5C:6D:7E', device_type: 'workstation', status: 'active', risk_level: 'low', owner: 'Alice Admin', location: 'Floor 2', blocked: false, isolated: false, last_seen: new Date().toISOString() },
+  { id: 3, name: 'Workstation — Alice', hostname: 'ws-alice.lan', ip_address: '10.0.2.15', mac_address: '00:3A:4B:5C:6D:7E', device_type: 'workstation', status: 'active', risk_level: 'low', owner: 'Alice Admin', location: 'Floor 2', blocked: false, isolated: false, last_seen: new Date().toISOString() },
   { id: 4, name: 'Security Camera NW', hostname: 'cam-nw-01.lan', ip_address: '10.0.5.20', mac_address: '00:4A:5B:6C:7D:8E', device_type: 'camera', status: 'active', risk_level: 'medium', owner: 'Facilities', location: 'NW Corner', blocked: false, isolated: false, last_seen: new Date().toISOString() },
   { id: 5, name: 'Unknown Device', hostname: 'unknown', ip_address: '10.0.9.240', mac_address: 'AA:BB:CC:DD:EE:FF', device_type: 'workstation', status: 'active', risk_level: 'high', owner: 'Unregistered', location: 'Lobby WiFi', blocked: false, isolated: false, last_seen: new Date().toISOString() },
   { id: 6, name: 'DB Server 01', hostname: 'db-01.lan', ip_address: '10.0.1.50', mac_address: '00:6A:7B:8C:9D:AE', device_type: 'server', status: 'active', risk_level: 'low', owner: 'DBA Team', location: 'Server Room B', blocked: false, isolated: false, last_seen: new Date().toISOString() },
@@ -32,11 +32,11 @@ const MOCK_DEVICES = [
 ];
 
 const MOCK_EVENTS = [
-  { id: 1, event_type: 'Port Scan Detected', source_ip: '185.220.101.42', destination_ip: '10.0.0.1', protocol: 'TCP', severity: 'High', timestamp: new Date(Date.now() - 300000).toISOString(), status: 'Blocked', description: 'Full TCP port scan from external IP â€” 65k ports in 4 seconds' },
+  { id: 1, event_type: 'Port Scan Detected', source_ip: '185.220.101.42', destination_ip: '10.0.0.1', protocol: 'TCP', severity: 'High', timestamp: new Date(Date.now() - 300000).toISOString(), status: 'Blocked', description: 'Full TCP port scan from external IP — 65k ports in 4 seconds' },
   { id: 2, event_type: 'DNS Exfiltration', source_ip: '10.0.2.15', destination_ip: '8.8.8.8', protocol: 'UDP', severity: 'Medium', timestamp: new Date(Date.now() - 720000).toISOString(), status: 'Flagged', description: 'Unusually high DNS query rate detected from internal workstation' },
   { id: 3, event_type: 'New Device', source_ip: '10.0.9.240', destination_ip: '10.0.0.1', protocol: 'ARP', severity: 'Medium', timestamp: new Date(Date.now() - 1200000).toISOString(), status: 'Pending', description: 'Unregistered device joined corporate WiFi segment' },
-  { id: 4, event_type: 'Firewall Rule Triggered', source_ip: '45.33.32.156', destination_ip: '10.0.1.10', protocol: 'HTTPS', severity: 'Low', timestamp: new Date(Date.now() - 2400000).toISOString(), status: 'Blocked', description: 'Inbound connection blocked â€” matched malicious IP blacklist' },
-  { id: 5, event_type: 'Bandwidth Spike', source_ip: '10.0.1.50', destination_ip: '203.0.113.88', protocol: 'TCP', severity: 'Low', timestamp: new Date(Date.now() - 3600000).toISOString(), status: 'Allowed', description: 'DB backup job completed â€” 4.2 GB transferred to offsite storage' },
+  { id: 4, event_type: 'Firewall Rule Triggered', source_ip: '45.33.32.156', destination_ip: '10.0.1.10', protocol: 'HTTPS', severity: 'Low', timestamp: new Date(Date.now() - 2400000).toISOString(), status: 'Blocked', description: 'Inbound connection blocked — matched malicious IP blacklist' },
+  { id: 5, event_type: 'Bandwidth Spike', source_ip: '10.0.1.50', destination_ip: '203.0.113.88', protocol: 'TCP', severity: 'Low', timestamp: new Date(Date.now() - 3600000).toISOString(), status: 'Allowed', description: 'DB backup job completed — 4.2 GB transferred to offsite storage' },
 ];
 
 // Simple Error Boundary Component

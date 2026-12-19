@@ -16,10 +16,11 @@ frontend/src-tauri/binaries/*.exe
 frontend/src-tauri/binaries/sentrytemp-enterprise-api*
 *.tsbuildinfo
 
-# Local Databases
+# Local Databases & Runtime State
 *.db
 *.sqlite
 *.sqlite3
+backend/database/
 
 # Environment variables
 .env
@@ -50,3 +51,7 @@ _archive/
 
 # OS
 Thumbs.db
+
+# Per-install secrets
+.jwt_secret
+**/.jwt_secret

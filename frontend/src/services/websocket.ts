@@ -1,4 +1,5 @@
-﻿import { io, Socket } from 'socket.io-client';
+import { TokenManager } from './api';
+import { io, Socket } from 'socket.io-client';
 
 export interface SocketEvents {
   'metrics-update': (data: {
@@ -43,6 +44,8 @@ class WebSocketService {
 
     this.socket = io(WEBSOCKET_URL, {
       autoConnect: true,
+      withCredentials: true,
+      auth: (cb) => cb({ token: TokenManager.getToken() }),
       reconnection: true,
       reconnectionAttempts: this.maxReconnectAttempts,
       reconnectionDelay: this.reconnectDelay,
