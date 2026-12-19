@@ -40,7 +40,7 @@ It runs either as a **browser-based web app** (local Node.js or Docker Compose) 
 - **Security Audit Logs:** Centralizes searchable authentication, admin, and system audit logs with export support.
 - **AI Security Triage:** Analyzes security events and predictions in a dedicated AI Integration view (configurable via `.env`).
 - **Authentication & Role-Based Access:** JWT + HttpOnly cookie authentication (`bcrypt` password hashing, refresh tokens, rate limiting, Helmet security headers, and multi-environment support).
-- **Database:** **SQLite**, created automatically on first start (set `DB_FILE` to choose where; set `SEED_DEMO_DATA=true` for demo data). The PostgreSQL SQL files in `database/` are reference schemas only: the API does not run on PostgreSQL yet.
+- **Database:** **SQLite**, created automatically on first start (set `DB_FILE` to choose where; set `SEED_DEMO_DATA=true` for demo data).
 
 ---
 
@@ -165,8 +165,8 @@ SentryTemp/
 │   │   └── pages/            # 16+ operational security views
 │   └── src-tauri/            # Native Desktop App (Tauri + Rust + sidecar)
 ├── backend/                  # Node.js + Express + TypeScript REST API
+│   ├── db/                   # SQLite schema & optional demo seed
 │   └── src/                  # Controllers, services, auth & SQLite
-├── database/                 # SQL schemas & setup scripts
 ├── docs/                     # Technical documentation
 ├── Promo art/                # Brand & product showcase artwork
 ├── screenshots/              # Full application screenshots
@@ -226,7 +226,7 @@ SentryTemp does not phone home. The only outbound request the app makes on its o
 
 ### Desktop App (Tauri)
 
-Pre-built installers for **Windows** (`.exe` / `.msi`), **macOS** (`.dmg`), and **Linux** (`.deb` / `.AppImage`), along with the **Browser Web Stack** zip, are attached automatically under [**Releases**](https://github.com/GlitchframeStudio/SentryTemp/releases).
+Pre-built installers for **Windows** (`.exe` / `.msi`), **macOS** (`.dmg` / `.app.tar.gz`), and **Linux** (`.deb` / `.AppImage` / `.rpm`), along with the **Browser Web Stack** zip, are attached automatically under [**Releases**](https://github.com/GlitchframeStudio/SentryTemp/releases).
 
 To build from source locally:
 
@@ -261,7 +261,8 @@ SentryTemp is **free and open-source**. If it helps your team, homelab, or workf
 ## Updates, Free Tools & Contact
 
 - **Email:** [app@glitchframe.studio](mailto:app@glitchframe.studio)
-- **Website:** [glitchframe.studio](https://glitchframe.studio)
+- **Product Page:** [glitchframe.studio/work/sentry-temp](https://glitchframe.studio/work/sentry-temp)
+- **Studio Website:** [glitchframe.studio](https://glitchframe.studio)
 - **Get Updates Inside the App:** Enter your email on the welcome screen or click **Support** in the top header bar to receive SentryTemp updates and early access to upcoming free open-source tools.
 
 ---
